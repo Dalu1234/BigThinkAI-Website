@@ -86,9 +86,15 @@ export default function ProjectPage({ slug }: Props) {
             </div>
 
             <div className="shell proj-hero__inner">
-              <a className="proj-back" href="/projects">
-                <span aria-hidden="true">←</span> All projects
-              </a>
+              <nav className="proj-back" aria-label="Breadcrumb">
+                <a className="proj-back__link" href="/">
+                  <span aria-hidden="true">←</span> Home
+                </a>
+                <span className="proj-back__sep" aria-hidden="true">/</span>
+                <a className="proj-back__link" href="/projects">
+                  All projects
+                </a>
+              </nav>
 
               <h1 className="proj-hero__name">{project.name}</h1>
               <p className="proj-hero__blurb">{project.blurb}</p>

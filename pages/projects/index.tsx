@@ -49,6 +49,12 @@ export default function ProjectsIndex() {
         <main>
           <section className="section index-head">
             <div className="shell">
+              <nav className="proj-back" aria-label="Breadcrumb">
+                <a className="proj-back__link" href="/">
+                  <span aria-hidden="true">←</span> Home
+                </a>
+              </nav>
+
               <div className="section-head">
                 <p className="kicker">EDGE · 2026–2027</p>
                 <h1 className="section-title">The Projects</h1>
