@@ -47,19 +47,30 @@
   visibility: hidden;
 }
 
-/* the drawn logo becomes this one */
-.boot .header__mark,
-.opening .header__mark {
+/* the drawn logo lands on this one, and then the T runs down into the black band */
+:is(.boot, .opening) .top__mark {
   visibility: hidden;
 }
 
-:is(.opening, .opened) .catalogue :is(.header__word, .header nav, .search, .footer) {
+.opened .top__mark svg {
+  animation: stem 0.7s cubic-bezier(0.5, 0, 0.2, 1);
+}
+
+:is(.opening, .opened) :is(.header, .top__copy) {
   animation: appear 1.1s 0.45s cubic-bezier(0.3, 0, 0.2, 1) backwards;
 }
 
-:is(.opening, .opened) .poster {
-  animation: rise 1.5s cubic-bezier(0.16, 1, 0.3, 1) backwards;
-  animation-delay: calc(0.1s + var(--i) * 0.07s);
+:is(.opening, .opened) .next {
+  animation: rise 1.4s 0.1s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+}
+
+@keyframes stem {
+  from {
+    clip-path: inset(0 0 18.7% 0);
+  }
+  to {
+    clip-path: inset(0);
+  }
 }
 
 @keyframes appear {

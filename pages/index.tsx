@@ -1,88 +1,49 @@
-import { useEffect, useRef, useState, type CSSProperties } from 'react'
-import Image from 'next/image'
-import Link from 'next/link'
+import { useRef } from 'react'
+import type { GetStaticProps } from 'next'
+import Catalogue from '../components/Catalogue'
+import Events from '../components/Events'
 import Footer from '../components/Footer'
 import Header from '../components/Header'
+import Hero from '../components/Hero'
+import Library from '../components/Library'
 import Seo from '../components/Seo'
 import Startup from '../components/Startup'
-import { CLUB, LINKS } from '../src/content/club'
-import { PROJECTS, searchProjects } from '../src/content/projects'
-import { useTakeover } from '../src/lib/useTakeover'
-import { loadArt } from '../src/stage/art'
-import { setSound } from '../src/stage/sound'
+import { CLUB } from '../src/content/club'
+import { BREAKS, BUILDS, EVENTS, SAMPLE_BUILDS, SAMPLE_EVENTS, SEASON } from '../src/content/events'
+import { SHOW_PLACEHOLDERS } from '../src/content/teams'
+import { toDay } from '../src/lib/dates'
+import { buildSeason, nextEvent } from '../src/lib/season'
+import { useToday } from '../src/lib/useToday'
 
-export default function Catalogue() {
-  const mark = useRef<HTMLSpanElement>(null)
-  const [query, setQuery] = useState('')
-  const [sound, setSoundOn] = useState(true)
-  const { enter } = useTakeover()
-  const found = searchProjects(query)
+const REAL = EVENTS.filter((e) => e.date >= SEASON.start)
+const SAMPLE = SHOW_PLACEHOLDERS && REAL.length === 0
+const SHOWN = SAMPLE ? SAMPLE_EVENTS : REAL
+const COLUMNS = buildSeason(SHOWN, BREAKS)
 
-  useEffect(() => loadArt(PROJECTS.map((p) => p.theme)), [])
-  useEffect(() => setSound(sound), [sound])
-
-  // in the header, or in the footer on phones
-  const soundButton = (className: string) => (
-    <button
-      type="button"
-      className={className}
-      data-piece="button"
-      onClick={() => setSoundOn((s) => !s)}
-    >
-      {sound ? 'Sound on' : 'Sound off'}
-    </button>
-  )
-
+export default function Home({ builtOn }: { builtOn: string }) {
+  const mark = useRef<HTMLDivElement>(null)
+  const today = useToday(builtOn)
   return (
     <>
       <Seo description={CLUB.pitch} />
-      <main className="catalogue">
-        <Header markRef={mark}>{soundButton('header__sound')}</Header>
-        <h1 className="visually-hidden">Projects at {CLUB.name}</h1>
-        <input
-          className="search"
-          type="search"
-          placeholder="Search projects"
-          aria-label="Search projects"
-          autoComplete="off"
-          spellCheck={false}
-          value={query}
-          onChange={(e) => setQuery(e.target.value)}
+      <Header />
+      <main className="home">
+        <Hero markRef={mark} next={nextEvent(SHOWN, today)} today={today} />
+        <Catalogue />
+        <Events
+          columns={COLUMNS}
+          builds={SAMPLE ? SAMPLE_BUILDS : BUILDS}
+          today={today}
+          sample={SAMPLE}
         />
-        <div className="posters">
-          {PROJECTS.map((p, i) => (
-            <Link
-              key={p.id}
-              className={`poster poster--${p.theme}`}
-              href={`/projects/${p.id}`}
-              data-poster={p.theme}
-              hidden={!found.includes(p)}
-              style={{ '--i': i } as CSSProperties}
-              onClick={enter(p.theme, `/projects/${p.id}`)}
-            >
-              <Image
-                src={p.image}
-                alt=""
-                fill
-                unoptimized
-                priority
-                style={{ objectPosition: p.focus }}
-              />
-              <b className={`title title--${p.theme}`}>{p.name}</b>
-            </Link>
-          ))}
-          {found.length === 0 && (
-            <p className="nobody" role="status">
-              Nobody’s building that yet.{' '}
-              <a href={LINKS.discord} target="_blank" rel="noopener noreferrer">
-                You could.
-              </a>
-            </p>
-          )}
-        </div>
-        <Footer>{soundButton('footer__sound')}</Footer>
+        <Library />
       </main>
+      <Footer />
       <Startup target={mark} />
     </>
   )
 }
+
+export const getStaticProps: GetStaticProps = async () => ({
+  props: { builtOn: toDay(new Date()) },
+})

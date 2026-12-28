@@ -1,11 +1,16 @@
 # BigThink AI website
 
-| Page | What it is |
+Home is one long page, and the links at the top scroll to its sections:
+
+| Section | What it is |
 |---|---|
-| `/` | The catalogue. Five posters and a search bar. Clicking one plays that project's takeover |
-| `/projects/<id>` | One project: what it is, who is on it, and a one-sentence form to join |
-| `/events` | The season. Black is a workshop, white is a community event, colour is special |
-| `/workshops` | Slides, notebooks and recordings from every workshop |
+| Hero | The line, the logo, and whatever is next |
+| `/#projects` | Five posters and a search bar. Clicking one plays that project's takeover |
+| `/#events` | The season. Black is a workshop, white is a community event, colour is special |
+| `/#workshops` | Slides, notebooks and recordings from every workshop |
+
+Each project also has its own page at `/projects/<id>`, with the team and a one-sentence form to
+join. `/projects`, `/events` and `/workshops` work as short links to the sections.
 
 ## Updating the site
 
@@ -62,13 +67,13 @@ as Vercel, because of the join form.
 ## How the moving parts fit together
 
 - **Startup** (`components/Startup.tsx`, `src/stage/startup.ts`). Plays when someone lands on
-  `/`. The full version runs once, then a cookie (`bt-started`, six months) makes it a short one.
+  `/`, and the logo lands in the hero. The full version runs once, then a cookie (`bt-started`, six months) makes it a short one.
   Links straight to other pages never show it. To see the full version again, clear the cookie.
 - **Stage** (`components/Stage.tsx`, `src/stage/`). One canvas above every page.
   `takeovers/` holds the five animations, `residents/` holds what stays on each page.
   To change a project's animation, edit its file in those two folders.
 - **Less motion.** Anyone with reduced motion turned on gets ordinary links and still pages.
-- **Styles** (`src/styles/`). `base.css`, then one file per page. Outfit is the club's typeface.
+- **Styles** (`src/styles/`). `base.css`, then one file per section. Outfit is the club's typeface.
   Each project also has its own lettering. All fonts are bundled in `src/fonts`.
 - **Logo** as SVG paths in `src/brand/paths.ts`, icons and the link preview in `public/brand/`.
   The preview needs the site's address: Vercel supplies it, elsewhere set `SITE_URL`.

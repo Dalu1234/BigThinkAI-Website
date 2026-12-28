@@ -1,4 +1,5 @@
 import { useEffect, useRef, type RefObject } from 'react'
+import { artLoaded } from '../src/stage/art'
 import { playStartup } from '../src/stage/startup'
 
 const COOKIE = 'bt-started'
@@ -31,11 +32,10 @@ export default function Startup({ target }: { target: RefObject<HTMLElement | nu
       return
     }
 
+    window.scrollTo(0, 0)
     let ready = false
-    const posters = [...document.querySelectorAll<HTMLImageElement>('[data-poster] img')]
-    const waiting = posters.map((i) => i.decode().catch(() => undefined))
-    const patience = new Promise((r) => setTimeout(r, 8000))
-    Promise.race([Promise.all([document.fonts?.ready, ...waiting]), patience]).then(
+    const patience = new Promise((r) => setTimeout(r, 5000))
+    Promise.race([Promise.all([document.fonts?.ready, artLoaded()]), patience]).then(
       () => (ready = true),
     )
 

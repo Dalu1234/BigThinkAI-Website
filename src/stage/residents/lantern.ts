@@ -132,6 +132,10 @@ export function onPoster(): Resident {
     G.beginPath()
     G.roundRect(box.left, box.top, box.width, box.height, 16)
     G.clip()
+    const bar = document.querySelector('.header')?.getBoundingClientRect().bottom ?? 0
+    G.beginPath()
+    G.rect(0, bar, W, H - bar)
+    G.clip()
     for (const b of flies) walk(b, box, dt, now)
     G.restore()
     const gone = (b: Walker) =>

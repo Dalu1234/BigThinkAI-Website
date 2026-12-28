@@ -2,7 +2,7 @@ import { clamp, mix } from './canvas'
 import { MARK } from '../brand/paths'
 
 /* The startup. One line draws the logo and three seams. The line swells, two of three
-   panels fill, and the panels slide apart. The logo travels to the header and stays there.
+   panels fill, and the panels slide apart. The logo travels to its place in the hero.
 
    It is also the loading screen: the panels stay shut until the posters are ready. */
 
@@ -38,7 +38,7 @@ const direction = (deg: number) => [
 
 type Options = {
   short: boolean
-  /** Where the logo should land. */
+  /** Where the logo should land. The ring fills the top square of this box. */
   target: Element
   isReady: () => boolean
   onOpen: () => void
@@ -77,7 +77,7 @@ export function playStartup(canvas: HTMLCanvasElement, o: Options) {
     gap = 28 * S // the same thickness as the logo's own line
     far = Math.hypot(W, H) * 2.2
     const m = o.target.getBoundingClientRect()
-    to = { x: m.left + m.width / 2, y: m.top + m.height / 2, s: m.width / 384 }
+    to = { x: m.left + m.width / 2, y: m.top + m.width / 2, s: m.width / 384 }
   }
 
   /** A third of the screen, `inset` short of its neighbours. */
@@ -176,7 +176,7 @@ export function playStartup(canvas: HTMLCanvasElement, o: Options) {
       g.restore()
     }
 
-    // the logo, and its trip to the header
+    // the logo, and its trip to the hero
     const f = u < 0 ? 0 : io(0.22, 1.3, u, 4)
     const s = S * Math.pow(to.s / S, f)
     g.save()

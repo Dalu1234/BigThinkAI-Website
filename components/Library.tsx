@@ -1,7 +1,4 @@
 import { useState } from 'react'
-import Footer from '../components/Footer'
-import Header from '../components/Header'
-import Seo from '../components/Seo'
 import { LINKS } from '../src/content/club'
 import { SHOW_PLACEHOLDERS } from '../src/content/teams'
 import { LEVELS, WORKSHOPS, type Workshop } from '../src/content/workshops'
@@ -28,19 +25,17 @@ const linksOf = (w: Workshop) =>
     ['Recording', w.recording],
   ].filter((l): l is [string, string] => Boolean(l[1]))
 
-export default function WorkshopsPage() {
+export default function Library() {
   const [query, setQuery] = useState('')
   const q = query.trim().toLowerCase()
   const found = LIBRARY.filter((w) => `${w.title} ${w.level}`.toLowerCase().includes(q))
 
   return (
-    <main className="library">
-      <Seo
-        title="Workshops"
-        description="Slides and notebooks from every BigThink AI workshop, free to use."
-      />
-      <Header light />
-      <h1 className="visually-hidden">Workshops</h1>
+    <section className="library" id="workshops" tabIndex={-1} aria-labelledby="workshops-title">
+      <div className="intro">
+        <h2 id="workshops-title">Missed a workshop?</h2>
+        <p>Every slide deck and notebook, free to use.</p>
+      </div>
       <input
         className="search"
         type="search"
@@ -58,7 +53,7 @@ export default function WorkshopsPage() {
             return (
               <li key={w.id} className="lesson">
                 <div>
-                  <h2>{w.title}</h2>
+                  <h3>{w.title}</h3>
                   <p>
                     {w.level}, {fullDate(w.date)}
                   </p>
@@ -90,7 +85,6 @@ export default function WorkshopsPage() {
           </a>
         </p>
       )}
-      <Footer />
-    </main>
+    </section>
   )
 }

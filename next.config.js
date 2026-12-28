@@ -15,9 +15,16 @@ const nextConfig = {
      which would send those relative paths one directory too high. */
   skipTrailingSlashRedirect: true,
 
-  /* The catalogue is the home page now. Old links to the list still work. */
+  /* Going back from a project returns to the same spot on the home page. */
+  experimental: { scrollRestoration: true },
+
+  /* Everything but the project pages is a section of the home page. */
   async redirects() {
-    return [{ source: '/projects', destination: '/', permanent: false }]
+    return ['projects', 'events', 'workshops'].map((name) => ({
+      source: `/${name}`,
+      destination: `/#${name}`,
+      permanent: false,
+    }))
   },
 
   async rewrites() {

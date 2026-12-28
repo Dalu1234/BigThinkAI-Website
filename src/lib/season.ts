@@ -49,3 +49,9 @@ export function nextUp(columns: Column[], today: string) {
   const i = columns.findIndex((c) => c.type !== 'break' && c.last >= today)
   return i >= 0 ? i : columns.length - 1
 }
+
+/** The soonest event that is not over. */
+export const nextEvent = (events: ClubEvent[], today: string) =>
+  [...events]
+    .sort((a, b) => a.date.localeCompare(b.date))
+    .find((e) => ((e.kind === 'special' && e.endDate) || e.date) >= today)

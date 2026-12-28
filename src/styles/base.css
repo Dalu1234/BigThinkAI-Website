@@ -81,11 +81,17 @@ ul {
 
 /* ── header ── */
 .header {
+  --bar: 76px;
+  position: sticky;
+  z-index: 8;
+  top: 0;
+  height: var(--bar);
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 20px;
-  font-weight: 600;
+  padding: 0 var(--edge);
+  background: #fff;
 }
 
 .header a {
@@ -99,16 +105,17 @@ ul {
   gap: 14px;
 }
 
+/* the hero already has the big one */
 .header__mark {
-  width: clamp(38px, 3.4vw, 48px);
+  display: none;
+  width: 40px;
 }
 
 .header__word {
-  width: clamp(118px, 11.5vw, 160px);
+  width: 176px;
 }
 
-.header__mark svg,
-.header__word svg {
+.header svg {
   display: block;
   width: 100%;
   height: auto;
@@ -117,40 +124,58 @@ ul {
 .header nav {
   display: flex;
   align-items: center;
-  gap: clamp(16px, 2.2vw, 32px);
+  gap: clamp(16px, 2.4vw, 36px);
 }
 
-.header nav a,
-.header nav button {
-  padding: 10px 0;
-  text-underline-offset: 0.35em;
+.header nav a:not(.header__join) {
+  padding: 11px 0;
+  text-underline-offset: 8px;
   text-decoration-thickness: 3px;
 }
 
-.header nav a:hover,
-.header nav a[aria-current],
-.header nav button:hover {
+.header nav a:not(.header__join):is(:hover, [aria-current]) {
   text-decoration-line: underline;
 }
 
-.header__sound {
-  font-weight: 500;
-  color: #595959;
+.header a.header__join {
+  display: grid;
+  place-items: center;
+  height: 44px;
+  padding: 0 24px;
+  border-radius: 22px;
+  background: #000;
+  color: #fff;
+  font-weight: 600;
 }
 
 .header--light {
   position: absolute;
-  z-index: 5;
-  top: 0;
   left: 0;
   right: 0;
-  padding: clamp(18px, 3.4vh, 36px) var(--edge);
+  background: none;
   color: #fff;
 }
 
-@media (max-width: 560px) {
+.header--light a.header__join {
+  background: #fff;
+  color: #000;
+}
+
+.header--light .header__mark {
+  display: block;
+}
+
+@media (max-width: 640px) {
+  .header {
+    --bar: 64px;
+  }
+
+  .header__mark {
+    display: block;
+  }
+
   .header__word,
-  .header__sound {
+  .header a.header__join {
     display: none;
   }
 
@@ -187,18 +212,7 @@ ul {
   text-underline-offset: 0.25em;
 }
 
-.footer__sound {
-  display: none;
-  padding: 10px 0;
-  text-decoration: underline;
-  text-underline-offset: 0.25em;
-}
-
 @media (max-width: 560px) {
-  .footer__sound {
-    display: block;
-  }
-
   .footer b {
     display: block;
   }
@@ -216,6 +230,15 @@ ul {
   font-size: 20px;
   text-decoration: none;
   color: inherit;
+  transition:
+    background 0.15s,
+    color 0.15s;
+}
+
+.pill--solid {
+  background: #000;
+  border-color: #000;
+  color: #fff;
 }
 
 /* ── each project's own lettering ── */

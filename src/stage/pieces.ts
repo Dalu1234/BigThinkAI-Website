@@ -91,7 +91,20 @@ export function pieces(): Piece[] {
     const path = e.querySelector('path')
     const svg = e.querySelector('svg')
     add(e.dataset.piece!, r, (x) => {
-      if (!svg || !path) return words(x, e, r.left, r.top)
+      if (!svg || !path) {
+        const st = getComputedStyle(e)
+        x.fillStyle = st.backgroundColor
+        x.beginPath()
+        x.roundRect(
+          0,
+          0,
+          r.width,
+          r.height,
+          Math.min(parseFloat(st.borderRadius) || 0, r.height / 2),
+        )
+        x.fill()
+        return words(x, e, r.left, r.top)
+      }
       const v = svg.viewBox.baseVal
       x.scale(r.width / v.width, r.height / v.height)
       x.translate(-v.x, -v.y)

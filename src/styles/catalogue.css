@@ -1,9 +1,32 @@
+/* the search bar and the posters fill one screen, so a takeover has the page to itself */
 .catalogue {
-  min-height: 100svh;
-  padding: clamp(18px, 3.4vh, 36px) var(--edge) clamp(14px, 2.4vh, 26px);
+  scroll-margin-top: var(--bar);
+  min-height: max(100svh, 760px);
+  padding: calc(76px + clamp(20px, 3vh, 36px)) var(--edge) clamp(28px, 4vh, 48px);
   display: flex;
   flex-direction: column;
-  gap: clamp(16px, 3vh, 32px);
+  gap: clamp(24px, 3.4vh, 38px);
+}
+
+.catalogue__bar {
+  position: relative;
+}
+
+.catalogue__bar .search {
+  padding-right: 3.2em;
+}
+
+.catalogue__bar button {
+  position: absolute;
+  right: 0;
+  bottom: 18px;
+  padding: 10px 0;
+  color: #595959;
+}
+
+.catalogue__bar button:hover {
+  color: #000;
+  text-decoration: underline;
 }
 
 /* the search bar, shared with the workshop library */
@@ -41,7 +64,7 @@
   flex: 1;
   display: flex;
   gap: clamp(8px, 1vw, 14px);
-  min-height: 380px;
+  min-height: 480px;
 }
 
 .poster {
@@ -111,6 +134,10 @@
 }
 
 @media (max-width: 820px) {
+  .catalogue__bar button {
+    bottom: 9px;
+  }
+
   .posters {
     display: grid;
     grid-template-columns: 1fr 1fr;

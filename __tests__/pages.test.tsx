@@ -1,9 +1,7 @@
 import type { ReactElement } from 'react'
 import { fireEvent, render, screen, waitFor } from '@testing-library/react'
-import Catalogue from '../pages'
-import EventsPage from '../pages/events'
+import Home from '../pages'
 import ProjectPage from '../pages/projects/[slug]'
-import WorkshopsPage from '../pages/workshops'
 import Team from '../components/Team'
 import { PROJECTS } from '../src/content/projects'
 
@@ -13,17 +11,23 @@ jest.mock('../src/content/teams', () => {
   return { ...real, SHOW_PLACEHOLDERS: false, teamFor: (id: string) => real.teamFor(id, false) }
 })
 
-describe('catalogue', () => {
+describe('home', () => {
   test('links every project to its page', () => {
-    const { container } = render(<Catalogue />)
+    const { container } = render(<Home builtOn="2026-12-28" />)
     const hrefs = [...container.querySelectorAll('[data-poster]')].map((a) =>
       a.getAttribute('href'),
     )
     expect(hrefs).toEqual(PROJECTS.map((p) => `/projects/${p.id}`))
   })
 
+  test('every link in the header has a section to land on', () => {
+    const { container } = render(<Home builtOn="2026-12-28" />)
+    for (const a of container.querySelectorAll('.header nav a[href^="/#"]'))
+      expect(container.querySelector(a.getAttribute('href')!.slice(1))).toBeInTheDocument()
+  })
+
   test('says so when nothing matches', () => {
-    render(<Catalogue />)
+    render(<Home builtOn="2026-12-28" />)
     fireEvent.change(screen.getByLabelText('Search projects'), { target: { value: 'zzz' } })
     expect(screen.getByRole('status')).toHaveTextContent('Nobody’s building that yet.')
   })
@@ -31,8 +35,7 @@ describe('catalogue', () => {
 
 describe('the live site never shows placeholders', () => {
   test.each<[string, ReactElement]>([
-    ['events', <EventsPage key="e" builtOn="2026-12-28" />],
-    ['workshops', <WorkshopsPage key="w" />],
+    ['home', <Home key="h" builtOn="2026-12-28" />],
     ...PROJECTS.map(
       (p) => [p.id, <ProjectPage key={p.id} slug={p.id} />] as [string, ReactElement],
     ),

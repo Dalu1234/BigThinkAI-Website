@@ -31,7 +31,7 @@ export default function ProjectPage({ slug }: Props) {
   return (
     <main className="project" data-theme={project.theme}>
       <Seo title={project.name} description={project.blurb} />
-      <Header light onHome={leave(project.theme)} />
+      <Header light onProjects={leave(project.theme)} />
 
       <section className="hero">
         <Image
@@ -88,7 +88,7 @@ export default function ProjectPage({ slug }: Props) {
       </section>
 
       <Footer>
-        <Link className="pill pill--hollow" href="/" onClick={leave(project.theme)}>
+        <Link className="pill pill--hollow" href="/#projects" onClick={leave(project.theme)}>
           All projects
         </Link>
       </Footer>

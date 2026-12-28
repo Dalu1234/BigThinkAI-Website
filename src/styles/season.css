@@ -5,15 +5,14 @@
    reflows while a column grows. */
 
 .season {
-  min-height: 100svh;
   display: flex;
   flex-direction: column;
-  padding: clamp(18px, 3.4vh, 36px) var(--edge) clamp(14px, 2.4vh, 26px);
-  gap: clamp(16px, 2.6vh, 28px);
+  padding: var(--room) var(--edge);
+  gap: clamp(28px, 3.4vw, 48px);
   line-height: 1.35;
 }
 
-.season :is(h1, h2) {
+.season :is(h2, h3) {
   font-weight: 700;
   letter-spacing: -0.03em;
   line-height: 0.98;
@@ -24,21 +23,21 @@
   position: relative;
 }
 
-.season__top h1 {
-  font-size: clamp(33px, 3.35vw, 56px);
+.season__top h2 {
+  font-size: clamp(34px, 3.3vw, 60px);
   line-height: 1.24;
   text-wrap: wrap;
 }
 
-.season__top h1 > span {
+.season__top h2 > span {
   display: block;
 }
 
-.season__top h1 b {
+.season__top h2 b {
   white-space: nowrap;
 }
 
-.season__top h1 i {
+.season__top h2 i {
   display: inline-block;
   padding: 0 0.3em 0.06em;
   border-radius: 0.32em;
@@ -85,26 +84,38 @@
 
 /* ── the row ── */
 .season__row {
-  flex: 1;
   display: flex;
-  gap: 6px;
-  min-height: 530px;
+  gap: 8px;
+  height: clamp(580px, 100svh - 300px, 780px);
+  /* runs to the edges of the screen, and scrolls sideways when the semester is full */
+  margin: 0 calc(var(--edge) * -1);
+  padding: 0 var(--edge);
+  overflow: auto hidden;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+}
+
+.season__row--waiting {
+  visibility: hidden;
 }
 
 .column {
   position: relative;
   flex: 1 1 0;
-  min-width: 0;
+  min-width: 62px;
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   grid-auto-rows: minmax(0, 1fr);
-  gap: 6px;
+  gap: 8px;
   overflow: hidden;
-  transition: flex-grow 0.7s cubic-bezier(0.3, 0, 0.1, 1);
+  transition:
+    flex-grow 0.7s cubic-bezier(0.3, 0, 0.1, 1),
+    min-width 0.7s cubic-bezier(0.3, 0, 0.1, 1);
 }
 
 .column--open {
-  flex-grow: 13;
+  flex-grow: 9;
+  min-width: 540px;
 }
 
 .half,
@@ -150,22 +161,22 @@
 .column__title {
   position: absolute;
   left: 50%;
-  bottom: 16px;
+  bottom: 18px;
   writing-mode: vertical-rl;
   transform: translateX(-50%) rotate(180deg);
   white-space: nowrap;
-  font-size: 16px;
+  font-size: 19px;
   font-weight: 600;
   line-height: 1.1;
 }
 
 .column__date {
   position: absolute;
-  top: 13px;
+  top: 16px;
   left: 0;
   right: 0;
   text-align: center;
-  font-size: 21px;
+  font-size: 25px;
   font-weight: 700;
   line-height: 1.05;
 }
@@ -217,7 +228,7 @@
   font-weight: 600;
 }
 
-.inside h2 {
+.inside h3 {
   font-size: clamp(32px, min(4.7vw, 21cqh), 76px);
 }
 
@@ -283,7 +294,7 @@
 }
 
 .season__gap {
-  flex: 0 0 26px;
+  flex: 0 0 30px;
   display: grid;
   place-items: center;
   writing-mode: vertical-rl;
@@ -322,13 +333,15 @@
 /* ── specials break the pattern ── */
 .column--special {
   flex-grow: 1.75;
+  min-width: 112px;
   border-radius: 14px;
   background: var(--colour);
   color: var(--ink);
 }
 
 .column--special.column--open {
-  flex-grow: 22;
+  flex-grow: 13;
+  min-width: 720px;
 }
 
 .column--special .column__title {
@@ -343,7 +356,7 @@
   padding: clamp(22px, 2.8vw, 44px);
 }
 
-.column--special h2 {
+.column--special h3 {
   font-size: clamp(50px, min(8vw, 18cqh), 132px);
   max-width: 11em;
   white-space: pre-line;
@@ -473,10 +486,6 @@
 }
 
 /* ── arriving: everything drops in, then the next one opens ── */
-.season__row--new {
-  overflow: clip;
-}
-
 .season__row--new > * {
   animation: drop 0.8s cubic-bezier(0.2, 0.9, 0.2, 1) backwards;
   animation-delay: calc(var(--k) * 0.035s);
@@ -502,6 +511,7 @@
 @keyframes widen {
   from {
     flex-grow: 1;
+    min-width: 62px;
   }
 }
 
@@ -511,7 +521,7 @@
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 10px;
-  min-height: 380px;
+  min-height: clamp(460px, 38vw, 620px);
 }
 
 .soon > div {
@@ -523,7 +533,7 @@
   border-radius: 14px;
 }
 
-.soon h2 {
+.soon h3 {
   font-size: clamp(40px, 6vw, 96px);
 }
 
@@ -555,7 +565,7 @@
 
 /* ── narrower than a laptop, the row becomes a list ── */
 @media (max-width: 1080px) {
-  .season__top h1 > span {
+  .season__top h2 > span {
     display: inline;
   }
 
@@ -567,18 +577,27 @@
   .season__row {
     flex: none;
     flex-direction: column;
-    gap: 8px;
-    min-height: 0;
+    height: auto;
+    margin: 0;
+    padding: 0;
+    overflow: visible;
   }
 
   .column {
     flex: none;
+    min-width: 0;
     grid-template-columns: none;
     grid-template-rows: minmax(0, 1fr);
     grid-auto-flow: column;
     grid-auto-columns: minmax(0, 1fr);
     height: 92px;
     transition: height 0.6s cubic-bezier(0.3, 0, 0.1, 1);
+  }
+
+  .column--open,
+  .column--special,
+  .column--special.column--open {
+    min-width: 0;
   }
 
   .column--open {
@@ -659,11 +678,11 @@
     flex-wrap: wrap;
   }
 
-  .inside h2 {
+  .inside h3 {
     font-size: clamp(32px, 9.6vw, 38px);
   }
 
-  .column--special h2 {
+  .column--special h3 {
     font-size: clamp(46px, 14.5vw, 58px);
   }
 

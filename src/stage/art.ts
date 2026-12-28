@@ -15,6 +15,10 @@ export function loadArt(themes: ProjectTheme[]) {
 
 export const artReady = () => images.size > 0 && [...images.values()].every((i) => i.naturalWidth)
 
+/** Settles once every picture has arrived, or failed to. */
+export const artLoaded = () =>
+  Promise.all([...images.values()].map((i) => i.decode().catch(() => undefined)))
+
 /** object-fit: cover, for canvas, keeping the same part of the art in frame as the page does. */
 export function cover(
   x: CanvasRenderingContext2D,

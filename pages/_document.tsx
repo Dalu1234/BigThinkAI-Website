@@ -9,7 +9,7 @@ const site =
     : null)
 
 /* Runs before the first paint, so the page never flashes before the startup covers it. */
-const boot = `location.pathname==='/'&&document.documentElement.classList.add('boot')`
+const boot = `location.pathname==='/'&&!location.hash&&document.documentElement.classList.add('boot')`
 
 export default function Document() {
   return (

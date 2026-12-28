@@ -5,6 +5,7 @@ import {
   type CSSProperties,
   type KeyboardEvent,
   type ReactNode,
+  type RefObject,
 } from 'react'
 import Image from 'next/image'
 import type { Build, SpecialEvent, WeeklyEvent } from '../src/content/events'
@@ -22,46 +23,79 @@ import { nextUp, revealDay, type Column } from '../src/lib/season'
 
 type Week = Extract<Column, { type: 'week' }>
 
-/* How wide columns are next to each other. The same numbers are in season.css. */
-const CLOSED = { week: 1, special: 1.75 }
-const OPEN = { week: 13, special: 22 }
-const GAP = 6
-const BREAK = 26
+/* How wide columns are next to each other, and never narrower than `least`. When they do not
+   all fit, the row scrolls sideways. The same numbers are in season.css. */
+const SIZES = {
+  week: { closed: 1, open: 9, least: 62, leastOpen: 540 },
+  special: { closed: 1.75, open: 13, least: 112, leastOpen: 720 },
+}
+const GAP = 8
+const BREAK = 30
+
+/** How wide a column of this type is once it opens. */
+function openWidth(type: 'week' | 'special', columns: Column[], room: number) {
+  const fits = columns.reduce(
+    (r, c) => (c.type === 'break' ? r - BREAK : r),
+    room - GAP * (columns.length - 1),
+  )
+  const others = columns.flatMap((c) => (c.type === 'break' ? [] : [SIZES[c.type]]))
+  others.splice(others.indexOf(SIZES[type]), 1)
+  const { open, leastOpen } = SIZES[type]
+  // columns held at their least width give up their share, the way flexbox does it
+  let free = fits
+  let loose = others
+  for (;;) {
+    const share = free / (open + loose.reduce((n, c) => n + c.closed, 0))
+    const tight = loose.filter((c) => c.closed * share < c.least)
+    if (!tight.length || share <= 0) return Math.max(leastOpen, open * share)
+    free -= tight.reduce((n, c) => n + c.least, 0)
+    loose = loose.filter((c) => !tight.includes(c))
+  }
+}
 
 type Props = { columns: Column[]; builds: Build[]; today: string }
 
 export default function Season({ columns, builds, today }: Props) {
   const row = useRef<HTMLDivElement>(null)
   const [chosen, setChosen] = useState<number | null>(null)
-  const [arriving, setArriving] = useState(true)
+  const arriving = useArrival(row)
   const open = chosen ?? nextUp(columns, today)
   const openType = columns[open]?.type === 'special' ? 'special' : 'week'
-
-  useEffect(() => {
-    const t = setTimeout(() => setArriving(false), 2300)
-    return () => clearTimeout(t)
-  }, [])
 
   // work out how wide a column will be once open, before it opens
   useEffect(() => {
     const el = row.current
     if (!el || typeof ResizeObserver === 'undefined') return
     const measure = () => {
-      let room = el.clientWidth - GAP * (columns.length - 1)
-      let closed = 0
-      for (const c of columns) {
-        if (c.type === 'break') room -= BREAK
-        else closed += CLOSED[c.type]
-      }
-      for (const type of ['week', 'special'] as const) {
-        const share = OPEN[type] / (closed - CLOSED[type] + OPEN[type])
-        el.style.setProperty(`--open-${type}`, `${room * share}px`)
-      }
+      const pad = parseFloat(getComputedStyle(el).paddingLeft) * 2
+      for (const type of ['week', 'special'] as const)
+        if (columns.some((c) => c.type === type))
+          el.style.setProperty(
+            `--open-${type}`,
+            `${openWidth(type, columns, el.clientWidth - pad)}px`,
+          )
     }
     const watch = new ResizeObserver(measure)
     watch.observe(el)
     return () => watch.disconnect()
   }, [columns])
+
+  // keep the open one in view when the row scrolls sideways
+  useEffect(() => {
+    const el = row.current
+    if (!el || el.scrollWidth <= el.clientWidth) return
+    const boxes = [...el.querySelectorAll<HTMLElement>('.column')]
+    const at = boxes.findIndex((b) => b.classList.contains('column--open'))
+    const box = boxes[at]
+    if (!box) return
+    const width = parseFloat(el.style.getPropertyValue(`--open-${openType}`))
+    const shrinking = boxes.slice(0, at).reduce((n, b) => {
+      const least = b.classList.contains('column--special') ? SIZES.special.least : SIZES.week.least
+      return n + Math.max(0, b.offsetWidth - least)
+    }, 0)
+    const left = box.offsetLeft - shrinking + width / 2 - el.clientWidth / 2
+    el.scrollTo({ left, behavior: chosen === null ? 'auto' : 'smooth' })
+  }, [open, openType, chosen, columns])
 
   const onKeyDown = (e: KeyboardEvent<HTMLDivElement>) => {
     const step = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key]
@@ -78,12 +112,7 @@ export default function Season({ columns, builds, today }: Props) {
 
   return (
     <>
-      <div
-        ref={row}
-        className={`season__row${arriving ? ' season__row--new' : ''}`}
-        data-open={openType}
-        onKeyDown={onKeyDown}
-      >
+      <div ref={row} className={`season__row${arriving}`} onKeyDown={onKeyDown}>
         {columns.map((c, k) => {
           const style = { '--k': k } as CSSProperties
           if (c.type === 'break')
@@ -104,6 +133,31 @@ export default function Season({ columns, builds, today }: Props) {
       <BuildStrip column={columns[open]} builds={builds} today={today} />
     </>
   )
+}
+
+/** The columns drop in when the season is first scrolled to. */
+function useArrival(ref: RefObject<HTMLElement | null>) {
+  const [state, setState] = useState('')
+  useEffect(() => {
+    const el = ref.current
+    if (!el || typeof IntersectionObserver === 'undefined') return
+    let timer = 0
+    const watch = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting) return setState(' season__row--waiting')
+        watch.disconnect()
+        setState(' season__row--new')
+        timer = window.setTimeout(() => setState(''), 2300)
+      },
+      { threshold: 0.15 },
+    )
+    watch.observe(el)
+    return () => {
+      watch.disconnect()
+      clearTimeout(timer)
+    }
+  }, [ref])
+  return state
 }
 
 type ColumnProps = { k: number; open: boolean; onOpen: () => void; today: string }
@@ -206,7 +260,7 @@ function Half({ event: e, today }: { event: WeeklyEvent; today: string }) {
           <span>{when}</span>
         </div>
         <div>
-          <h2>{e.title ?? 'It’s a surprise'}</h2>
+          <h3>{e.title ?? 'It’s a surprise'}</h3>
           <div className="inside__row">
             {note && <p>{note}</p>}
             {!over && e.rsvp && seatLink(e.rsvp, 'Save my seat', nameOf(e))}
@@ -262,9 +316,9 @@ function SpecialColumn({ event: e, today, ...frame }: ColumnProps & { event: Spe
           <span>{when}</span>
         </div>
         <div>
-          <h2>
+          <h3>
             {e.words?.length ? <Swapping headline={e.headline} words={e.words} /> : e.headline}
-          </h2>
+          </h3>
           <div className="inside__row">
             <p>{e.note}</p>
             {!over && e.rsvp && seatLink(e.rsvp, e.action ?? 'Save my seat', e.title)}

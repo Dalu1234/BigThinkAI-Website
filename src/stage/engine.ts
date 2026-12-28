@@ -31,6 +31,9 @@ export function setPlace(p: typeof place) {
 
 export const isPlaying = () => run !== null
 
+/** Without a canvas, without the art, or for anyone who prefers less motion, links are links. */
+export const canPlay = () => mounted && !run && !calm() && artReady()
+
 function begin(take: Takeover, swap: () => Promise<unknown>) {
   run = { ...take, t: 0, swap, swapped: false, landed: false }
   resident = null
@@ -39,7 +42,7 @@ function begin(take: Takeover, swap: () => Promise<unknown>) {
 
 /** Play a project's takeover from its poster. False means it cannot play, so just navigate. */
 export function playTakeover(theme: ProjectTheme, from: Element, swap: () => Promise<unknown>) {
-  if (!mounted || run || calm() || !artReady()) return false
+  if (!canPlay()) return false
   const r = from.getBoundingClientRect()
   const origin: Origin = { left: r.left, top: r.top, width: r.width, height: r.height }
   const take = makeTakeover(theme, origin)
