@@ -1,16 +1,4 @@
 import '@testing-library/jest-dom'
 
-// Mock window.matchMedia for JSDOM (used by Navigation for prefers-reduced-motion)
-Object.defineProperty(window, 'matchMedia', {
-  writable: true,
-  value: jest.fn().mockImplementation((query: string) => ({
-    matches: false,
-    media: query,
-    onchange: null,
-    addListener: jest.fn(),
-    removeListener: jest.fn(),
-    addEventListener: jest.fn(),
-    removeEventListener: jest.fn(),
-    dispatchEvent: jest.fn(),
-  })),
-})
+// The nav reads the current path. Tests that care about it override this.
+jest.mock('next/router', () => ({ useRouter: () => ({ pathname: '/' }) }))

@@ -1,26 +1,19 @@
-/* EDGE teams, 2026–2027.
-   Descriptions, skills and goals are transcribed from the BigThinkAI intro
-   deck; the partner framing is ours. Artwork is exported from the same deck into /public/projects.
+/* EDGE teams, 2026–2027. What each project is and why it matters.
+   Who is on it, open roles and progress live in teams.ts.
 
-   This data is a PARTNER-FACING showcase — it exists to show companies
-   what the club builds, not to recruit students. So sector / stage /
-   target / why are written for someone evaluating the work, and nothing
-   here grades a project by how hard it is to join.
-
-   Order here is display order — the first entry is what loads selected on
-   the home page, and the order the team pages link through. Boldest leads. */
+   Array order is display order: the first project gets the wide slot on
+   the home page. */
 
 /* ── Team personality ────────────────────────────────────────────────
    Every team has its own page at /projects/<id>, and every page looks
    like the thing it is about. `theme` is the single key that drives it:
-   the page accent, the chrome, and which ambient motif moves behind the
-   title — lanternflies crawling, particles diverging from their
+   the art's palette and which ambient motif moves inside it — lanternflies crawling, particles diverging from their
    prediction, a waveform with real silence in it, a HUD locking onto
    parts, a prerequisite graph resolving node by node.
 
    Defined in two places, both keyed off this string:
      · components/projects/ProjectMotif.tsx  — the motif itself
-     · src/styles/globals.css, .proj[data-theme='…']  — accent + chrome
+     · src/styles/motifs.css, [data-team='…']        — palette + framing
    ──────────────────────────────────────────────────────────────────── */
 export type ProjectTheme =
   | 'lantern'
@@ -33,8 +26,6 @@ export type Project = {
   /** Also the URL: /projects/<id> */
   id: string
   name: string
-  /** Short form for the home-page rail, where space is tight. */
-  railLabel: string
   theme: ProjectTheme
   image: string
   imageAlt: string
@@ -60,7 +51,6 @@ export const PROJECTS: Project[] = [
   {
     id: 'project-lantern',
     name: 'Project Lantern',
-    railLabel: 'Project Lantern',
     theme: 'lantern',
     image: '/projects/lantern.jpg',
     imageAlt: 'Spotted lanternfly',
@@ -90,7 +80,6 @@ export const PROJECTS: Project[] = [
   {
     id: 'world-model-benchmark',
     name: 'World Model Benchmark',
-    railLabel: 'World Model',
     theme: 'worldmodel',
     image: '/projects/worldmodel.jpg',
     imageAlt: 'A figure watching an orbital system',
@@ -114,12 +103,11 @@ export const PROJECTS: Project[] = [
       'Model evaluation & metrics',
       'Experimental research',
     ],
-    goal: 'Submit to the WACV 2027 workshop, due 11/23.',
+    goal: 'Submit to the WACV 2027 workshop.',
   },
   {
     id: 'heartbeat-challenge',
     name: 'HEARTBEAT Challenge',
-    railLabel: 'HEARTBEAT',
     theme: 'heartbeat',
     image: '/projects/heartbeat.jpg',
     imageAlt: 'A face dissolving into a waveform',
@@ -144,12 +132,11 @@ export const PROJECTS: Project[] = [
       'Evaluation & benchmarking',
       'Real-time AI systems',
     ],
-    goal: 'Submit to either track of the challenge, due 12/11.',
+    goal: 'Submit to the ICASSP 2027 challenge.',
   },
   {
     id: 'assembly-jarvis',
     name: 'Assembly Jarvis',
-    railLabel: 'Assembly Jarvis',
     theme: 'jarvis',
     image: '/projects/jarvis.jpg',
     imageAlt: 'A workshop with robotic arms mid-assembly',
@@ -177,7 +164,6 @@ export const PROJECTS: Project[] = [
   {
     id: 'umd-ai-advisor',
     name: 'UMD AI Advisor',
-    railLabel: 'UMD AI Advisor',
     theme: 'advisor',
     image: '/projects/advisor.jpg',
     imageAlt: 'McKeldin Library and the UMD mall',
