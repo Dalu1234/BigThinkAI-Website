@@ -1,44 +1,30 @@
-/* EDGE teams, 2026–2027. What each project is and why it matters.
-   Who is on it, open roles and progress live in teams.ts.
+/* The projects, in the order their posters stand on the home page. Who is on each team
+   lives in teams.ts. */
 
-   Array order is display order: the first project gets the wide slot on
-   the home page. */
-
-/* ── Team personality ────────────────────────────────────────────────
-   Every team has its own page at /projects/<id>, and every page looks
-   like the thing it is about. `theme` is the single key that drives it:
-   the art's palette and which ambient motif moves inside it — lanternflies crawling, particles diverging from their
-   prediction, a waveform with real silence in it, a HUD locking onto
-   parts, a prerequisite graph resolving node by node.
-
-   Defined in two places, both keyed off this string:
-     · components/projects/ProjectMotif.tsx  — the motif itself
-     · src/styles/motifs.css, [data-team='…']        — palette + framing
-   ──────────────────────────────────────────────────────────────────── */
-export type ProjectTheme =
-  | 'lantern'
-  | 'worldmodel'
-  | 'heartbeat'
-  | 'jarvis'
-  | 'advisor'
+/* `theme` is the one key that gives a project its world: its colours and lettering
+   (src/styles/project.css), its takeover (src/stage/takeovers) and what stays
+   behind on its page (src/stage/residents). */
+export type ProjectTheme = 'lantern' | 'worldmodel' | 'heartbeat' | 'jarvis' | 'advisor'
 
 export type Project = {
   /** Also the URL: /projects/<id> */
   id: string
   name: string
   theme: ProjectTheme
+  /** Extra words the search bar should find this project by. */
+  keywords: string
+  /** Finishes the sentence "I want to …" on the join form. */
+  jobs: string[]
   image: string
+  /** Which part of the art to keep in frame, as a CSS object-position. */
+  focus: string
   imageAlt: string
   /** One line, in the team's own voice, for the top of its page. */
   blurb: string
   description: string
-  /** The field a partner would file this under. Two or three words. */
+  /** The field it belongs to. The search bar reads it. */
   sector: string
-  /** Where the work actually is: Scoping, Building, Submitting, Deployed. */
-  stage: string
-  /** The external thing it is aimed at — a venue, a demo, a deployment. */
-  target: string
-  /** Why it matters outside the club. Written for a partner, not a recruit. */
+  /** Why it matters outside the club. */
   why: string
   /** Pages on this site showing the work itself. Only some teams have any. */
   demos?: { href: string; label: string }[]
@@ -52,20 +38,20 @@ export const PROJECTS: Project[] = [
     id: 'project-lantern',
     name: 'Project Lantern',
     theme: 'lantern',
+    keywords: 'bugs insects nature maps farming agriculture forecasting',
+    jobs: ['train the detector', 'build the map', 'collect the data', 'design how it looks'],
     image: '/projects/lantern.jpg',
+    focus: '46% 30%',
     imageAlt: 'Spotted lanternfly',
     blurb: 'Find the lanternflies. Then work out where they are going next.',
     description:
       'Lanternflies are tearing through Maryland’s vineyards and orchards, and detection is still people filing sightings by hand. We automate it: find them, track the spread, predict where they hit next.',
     sector: 'Agriculture · Invasive species',
-    stage: 'Scoping',
-    target: 'Field detection & spread forecasting',
     demos: [
       { href: '/projects/lantern-demo/story.html', label: 'Watch how it works' },
       { href: '/projects/lantern-demo/index.html', label: 'Explore the campus map' },
     ],
-    why:
-      'Growers and agencies work off scattered hand-filed sightings. Detection plus a forecast gives them a map they can act on before an infestation sets in.',
+    why: 'Growers and agencies work off scattered hand-filed sightings. Detection plus a forecast gives them a map they can act on before an infestation sets in.',
     skills: [
       'Object detection & computer vision',
       'Edge / on-device model deployment',
@@ -81,18 +67,17 @@ export const PROJECTS: Project[] = [
     id: 'world-model-benchmark',
     name: 'World Model Benchmark',
     theme: 'worldmodel',
+    keywords: 'physics video research paper simulation',
+    jobs: ['build the benchmark', 'test the models', 'write the paper', 'make the visuals'],
     image: '/projects/worldmodel.jpg',
+    focus: '58% 40%',
     imageAlt: 'A figure watching an orbital system',
-    blurb:
-      'Does the model actually know physics, or does it only look like it does?',
+    blurb: 'Does the model actually know physics, or does it only look like it does?',
     description:
       'We’re building the first world model benchmark that measures with particle-level ground truth instead of a VLM’s opinion, to find out where world models stop being physics engines.',
     sector: 'AI evaluation · World models',
-    stage: 'Building',
-    target: 'WACV 2027 workshop paper',
     demos: [{ href: '/world-model-bench/demo/', label: 'See the benchmark' }],
-    why:
-      'Anyone deploying a world model needs to know where its physics stops holding. Today’s evaluations ask another model for an opinion. Particle-level ground truth gives a number you can hold a system to.',
+    why: 'Anyone deploying a world model needs to know where its physics stops holding. Today’s evaluations ask another model for an opinion. Particle-level ground truth gives a number you can hold a system to.',
     skills: [
       'Video & vision-language models',
       'World model evaluation',
@@ -109,18 +94,17 @@ export const PROJECTS: Project[] = [
     id: 'heartbeat-challenge',
     name: 'HEARTBEAT Challenge',
     theme: 'heartbeat',
+    keywords: 'audio sound voice speech research challenge',
+    jobs: ['train the models', 'work on the audio', 'run the tests', 'build the demo'],
     image: '/projects/heartbeat.jpg',
+    focus: '38% 50%',
     imageAlt: 'A face dissolving into a waveform',
-    blurb:
-      'Audio agents that know when to speak, when to act, and when to stay quiet.',
+    blurb: 'Audio agents that know when to speak, when to act, and when to stay quiet.',
     description:
       'Audio agents that know when to speak, when to act, and when to stay quiet. We train on live conversation and environmental sound, then compete in the HEARTBEAT ICASSP 2027 Challenge.',
     sector: 'Audio AI · Conversational agents',
-    stage: 'Building',
-    target: 'ICASSP 2027 challenge entry',
     demos: [{ href: '/heartbeat', label: 'See the results' }],
-    why:
-      'Voice products fail in the same place: they talk over people and miss the room. Knowing when to stay quiet is what makes an audio agent usable, and it is what this challenge measures.',
+    why: 'Voice products fail in the same place: they talk over people and miss the room. Knowing when to stay quiet is what makes an audio agent usable, and it is what this challenge measures.',
     skills: [
       'Audio & speech AI',
       'Audio event detection',
@@ -138,17 +122,16 @@ export const PROJECTS: Project[] = [
     id: 'assembly-jarvis',
     name: 'Assembly Jarvis',
     theme: 'jarvis',
+    keywords: 'robots robotics hardware vision camera',
+    jobs: ['work on the vision', 'build the hardware', 'design the voice', 'put it all together'],
     image: '/projects/jarvis.jpg',
+    focus: '72% 50%',
     imageAlt: 'A workshop with robotic arms mid-assembly',
-    blurb:
-      'An assistant that watches you build and talks you through it, all on your own device.',
+    blurb: 'An assistant that watches you build and talks you through it, all on your own device.',
     description:
       'A local multimodal assistant that watches a physical assembly and guides each step. It identifies parts, answers questions, tracks progress, and catches mistakes in real time. The camera feed and the model never leave the device.',
     sector: 'Industrial AI · On-device multimodal',
-    stage: 'Building',
-    target: 'Live on-device demo',
-    why:
-      'Guided assembly, field service and training all want an assistant that can see the work. Keeping the camera and the model on-device makes that possible where streaming video off-site is not: a factory floor, or anywhere footage cannot leave the building.',
+    why: 'Guided assembly, field service and training all want an assistant that can see the work. Keeping the camera and the model on-device makes that possible where streaming video off-site is not: a factory floor, or anywhere footage cannot leave the building.',
     skills: [
       'Multimodal AI / Vision-Language Models (VLMs)',
       'Local LLM & VLM deployment',
@@ -165,17 +148,16 @@ export const PROJECTS: Project[] = [
     id: 'umd-ai-advisor',
     name: 'UMD AI Advisor',
     theme: 'advisor',
+    keywords: 'classes courses schedule school campus chatbot rag',
+    jobs: ['collect the catalog', 'build the search', 'design the chat', 'talk to students'],
     image: '/projects/advisor.jpg',
+    focus: '50% 50%',
     imageAlt: 'McKeldin Library and the UMD mall',
-    blurb:
-      'Every UMD requirement, prerequisite and catalog page, in one conversation.',
+    blurb: 'Every UMD requirement, prerequisite and catalog page, in one conversation.',
     description:
       'UMD’s requirements, prerequisites and catalog pages are scattered across dozens of sites. We turn them into one conversation: what you can take, how prerequisites chain, what a multi-semester plan looks like. RAG grounds every answer in official pages, not the model’s memory.',
     sector: 'Applied RAG · Institutional knowledge',
-    stage: 'Building',
-    target: 'Deployed tool, 100 students',
-    why:
-      'The hard part is not the chat interface. It is grounding answers in scattered, frequently changing documents without inventing a requirement. Same shape for any organization sitting on policy pages.',
+    why: 'The hard part is not the chat interface. It is grounding answers in scattered, frequently changing documents without inventing a requirement. Same shape for any organization sitting on policy pages.',
     skills: [
       'Retrieval-Augmented Generation (RAG)',
       'LLM prompting & response generation',
@@ -204,4 +186,18 @@ export function projectNeighbours(id: string) {
     prev: PROJECTS[(i - 1 + len) % len],
     next: PROJECTS[(i + 1) % len],
   }
+}
+
+/** Look a team up by its world. */
+export const projectByTheme = (theme: ProjectTheme) => PROJECTS.find((p) => p.theme === theme)!
+
+/** Every word has to turn up somewhere in the project. */
+export function searchProjects(query: string) {
+  const words = query.toLowerCase().split(/\s+/).filter(Boolean)
+  return PROJECTS.filter((p) => {
+    const text = [p.name, p.blurb, p.description, p.sector, p.why, p.goal, p.keywords, ...p.skills]
+      .join(' ')
+      .toLowerCase()
+    return words.every((w) => text.includes(w))
+  })
 }

@@ -1,26 +1,19 @@
-import { MARK_WITH_STEM, WORDMARK } from '../src/brand/paths'
+import { MARK, WORDMARK } from '../src/brand/paths'
 
-type Props = { className?: string; label?: string }
+/* Decorative by default: whatever wraps them carries the name. */
 
-function a11y(label?: string) {
-  return label
-    ? ({ role: 'img', 'aria-label': label } as const)
-    : ({ 'aria-hidden': true } as const)
-}
-
-export function Wordmark({ className, label }: Props) {
+export function Mark() {
   return (
-    <svg className={className} viewBox={WORDMARK.viewBox} {...a11y(label)}>
-      <path fill="currentColor" fillRule="evenodd" d={WORDMARK.d} />
+    <svg viewBox={MARK.viewBox} aria-hidden="true">
+      <path fill="currentColor" fillRule="evenodd" d={MARK.d} />
     </svg>
   )
 }
 
-/** The home hero mark. Its stem runs down into whatever sits below it. */
-export function MarkWithStem({ className, label }: Props) {
+export function Wordmark() {
   return (
-    <svg className={className} viewBox={MARK_WITH_STEM.viewBox} {...a11y(label)}>
-      <path fill="currentColor" fillRule="evenodd" d={MARK_WITH_STEM.d} />
+    <svg viewBox={WORDMARK.viewBox} aria-hidden="true">
+      <path fill="currentColor" fillRule="evenodd" d={WORDMARK.d} />
     </svg>
   )
 }

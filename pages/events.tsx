@@ -1,130 +1,88 @@
-import Image from 'next/image'
 import type { GetStaticProps } from 'next'
-import ButtonLink from '../components/ButtonLink'
-import EventArt from '../components/EventArt'
-import Layout from '../components/Layout'
-import { CLUB, LINKS } from '../src/content/club'
-import {
-  EVENTS,
-  FORMATS,
-  NO_EVENTS,
-  formatName,
-  splitEvents,
-  type ClubEvent,
-} from '../src/content/events'
-import { fullDate, longDate, toDay } from '../src/lib/dates'
+import Footer from '../components/Footer'
+import Header from '../components/Header'
+import SeasonRow from '../components/Season'
+import Seo from '../components/Seo'
+import { LINKS } from '../src/content/club'
+import { BREAKS, BUILDS, EVENTS, SAMPLE_BUILDS, SAMPLE_EVENTS, SEASON } from '../src/content/events'
+import { SHOW_PLACEHOLDERS } from '../src/content/teams'
+import { toDay } from '../src/lib/dates'
+import { buildSeason } from '../src/lib/season'
 import { useToday } from '../src/lib/useToday'
 
+const REAL = EVENTS.filter((e) => e.date >= SEASON.start)
+const SAMPLE = SHOW_PLACEHOLDERS && REAL.length === 0
+const COLUMNS = buildSeason(SAMPLE ? SAMPLE_EVENTS : REAL, BREAKS)
+const WEEKLY_BUILDS = SAMPLE ? SAMPLE_BUILDS : BUILDS
+
 export default function EventsPage({ builtOn }: { builtOn: string }) {
-  const { upcoming, past } = splitEvents(EVENTS, useToday(builtOn))
-
+  const today = useToday(builtOn)
   return (
-    <Layout
-      title="Events"
-      description={`1v1 hackathons, tournaments, professor debates, seminars and workshops at ${CLUB.name}, ${CLUB.school}.`}
-    >
-      <section className="page-head shell">
-        <h1>Events</h1>
-        <p className="lead">Come compete, argue, learn, or just watch.</p>
-      </section>
+    <main className="season">
+      <Seo
+        title="Events"
+        description="Workshops and community events at BigThink AI, University of Maryland."
+      />
+      <Header />
+      <div className="season__top">
+        <h1>
+          <span>
+            Learn something in{' '}
+            <b>
+              <i className="in-black">black</i>.
+            </b>{' '}
+            Show up for something in{' '}
+            <b>
+              <i className="in-white">white</i>.
+            </b>
+          </span>{' '}
+          <span>
+            When it’s in{' '}
+            <b>
+              <i className="in-colour">color</i>,
+            </b>{' '}
+            clear your night.
+          </span>
+        </h1>
+        {COLUMNS.length > 0 && SEASON.rhythm && <p>{SEASON.rhythm}</p>}
+      </div>
 
-      <section className="upcoming" aria-label="Upcoming events">
-        <div className="shell">
-          {upcoming.length > 0 ? (
-            <>
-              <h2>Coming up</h2>
-              <ol className="upcoming__list">
-                {upcoming.map((e) => (
-                  <li key={e.id}>
-                    <p className="upcoming__date">
-                      <time dateTime={e.date}>{longDate(e.date)}</time>
-                    </p>
-                    <div>
-                      <h3>{e.title}</h3>
-                      <p>
-                        {[formatName(e.format), e.time, e.location].filter(Boolean).join(', ')}
-                      </p>
-                      {e.note && <p>{e.note}</p>}
-                    </div>
-                    {e.signup && (
-                      <ButtonLink href={e.signup} invert small aria-label={`Sign up: ${e.title}`}>
-                        Sign up
-                      </ButtonLink>
-                    )}
-                  </li>
-                ))}
-              </ol>
-            </>
-          ) : (
-            <div className="split">
+      {COLUMNS.length > 0 ? (
+        <SeasonRow columns={COLUMNS} builds={WEEKLY_BUILDS} today={today} />
+      ) : (
+        <>
+          <div className="soon">
+            <div className="half--workshop">
+              <span>Every week</span>
               <div>
-                <h2>{NO_EVENTS.title}</h2>
-                <p>Discord hears first. Dates, rooms and sign-ups land here next.</p>
+                <h2>A workshop</h2>
+                <p>Learn how one piece of AI works, starting from zero.</p>
               </div>
-              <ButtonLink href={LINKS.discord} invert>
-                Join the Discord
-              </ButtonLink>
             </div>
-          )}
-        </div>
-      </section>
-
-      <section className="section shell">
-        <h2>Pick your format</h2>
-        <ul className="formats formats--all">
-          {FORMATS.map((f) => (
-            <li key={f.format}>
-              <EventArt format={f.format} />
-              <h3>{f.name}</h3>
-              <p>{f.note}</p>
-            </li>
-          ))}
-        </ul>
-      </section>
-
-      {past.length > 0 && (
-        <section className="section shell">
-          <h2>Past events</h2>
-          <ul className="past">
-            {past.map((e) => (
-              <PastEvent key={e.id} event={e} />
-            ))}
-          </ul>
-        </section>
-      )}
-    </Layout>
-  )
-}
-
-function PastEvent({ event: e }: { event: ClubEvent }) {
-  return (
-    <li>
-      <div className="past__art">
-        {e.poster ? (
-          <Image src={e.poster} alt={e.posterAlt ?? `${e.title} poster`} width={720} height={900} />
-        ) : (
-          <EventArt format={e.format} />
-        )}
-      </div>
-      <div>
-        <span className="chip chip--solid">{formatName(e.format)}</span>
-        <h3>{e.title}</h3>
-        {e.note && <p className="past__note">{e.note}</p>}
-        <p>{[fullDate(e.date), e.location].filter(Boolean).join(', ')}</p>
-        {(e.recap || e.workshopId) && (
-          <div className="btn-row">
-            {e.workshopId && (
-              <ButtonLink href={`/workshops#${e.workshopId}`}>Find it in the library</ButtonLink>
-            )}
-            {e.recap && (
-              <ButtonLink href={e.recap} look="hollow">
-                See the recap
-              </ButtonLink>
-            )}
+            <div className="half--community">
+              <span>Every week</span>
+              <div>
+                <h2>A community event</h2>
+                <p>A new one each time. Come for the people.</p>
+              </div>
+            </div>
           </div>
-        )}
-      </div>
-    </li>
+          <div className="season__news">
+            {SEASON.name} dates drop soon.
+            <a className="pill" href={LINKS.discord} target="_blank" rel="noopener noreferrer">
+              Hear first on Discord
+            </a>
+          </div>
+        </>
+      )}
+      {SAMPLE && (
+        <p className="season__note">
+          This is a made-up season so you can see the page full. The live site doesn’t show it. Add
+          real events in src/content/events.ts.
+        </p>
+      )}
+      <Footer />
+    </main>
   )
 }
 

@@ -15,6 +15,11 @@ const nextConfig = {
      which would send those relative paths one directory too high. */
   skipTrailingSlashRedirect: true,
 
+  /* The catalogue is the home page now. Old links to the list still work. */
+  async redirects() {
+    return [{ source: '/projects', destination: '/', permanent: false }]
+  },
+
   async rewrites() {
     return [
       { source: '/heartbeat', destination: '/heartbeat/index.html' },

@@ -1,125 +1,88 @@
-import type { GetStaticProps } from 'next'
-import ButtonLink from '../components/ButtonLink'
-import EventArt from '../components/EventArt'
-import Layout from '../components/Layout'
-import { MarkWithStem } from '../components/Logo'
-import ProjectCard from '../components/ProjectCard'
-import { CLUB, LINKS, PARTNER_WAYS, mailto } from '../src/content/club'
-import { EVENTS, FORMATS, NO_EVENTS, formatName, splitEvents } from '../src/content/events'
-import { PROJECTS } from '../src/content/projects'
-import { longDate, toDay } from '../src/lib/dates'
-import { useToday } from '../src/lib/useToday'
+import { useEffect, useRef, useState, type CSSProperties } from 'react'
+import Image from 'next/image'
+import Link from 'next/link'
+import Footer from '../components/Footer'
+import Header from '../components/Header'
+import Seo from '../components/Seo'
+import Startup from '../components/Startup'
+import { CLUB, LINKS } from '../src/content/club'
+import { PROJECTS, searchProjects } from '../src/content/projects'
+import { useTakeover } from '../src/lib/useTakeover'
+import { loadArt } from '../src/stage/art'
+import { setSound } from '../src/stage/sound'
 
-export default function Home({ builtOn }: { builtOn: string }) {
-  const next = splitEvents(EVENTS, useToday(builtOn)).upcoming[0]
+export default function Catalogue() {
+  const mark = useRef<HTMLSpanElement>(null)
+  const [query, setQuery] = useState('')
+  const [sound, setSoundOn] = useState(true)
+  const { enter } = useTakeover()
+  const found = searchProjects(query)
+
+  useEffect(() => loadArt(PROJECTS.map((p) => p.theme)), [])
+  useEffect(() => setSound(sound), [sound])
+
+  // in the header, or in the footer on phones
+  const soundButton = (className: string) => (
+    <button
+      type="button"
+      className={className}
+      data-piece="button"
+      onClick={() => setSoundOn((s) => !s)}
+    >
+      {sound ? 'Sound on' : 'Sound off'}
+    </button>
+  )
 
   return (
-    <Layout description={CLUB.pitch}>
-      <section className="hero">
-        <div className="shell hero__inner">
-          <div className="hero__copy">
-            <h1>
-              Push beyond <br />
-              the frontier <br />
-              of AI
-            </h1>
-            <p className="lead">{CLUB.pitch}</p>
-            <div className="btn-row">
-              <ButtonLink href="#projects">Join a team</ButtonLink>
-              <ButtonLink href="#partners" look="hollow">
-                Partner with us
-              </ButtonLink>
-            </div>
-          </div>
-          <MarkWithStem className="hero__mark" label="BigThink AI logo" />
-        </div>
-      </section>
-
-      <section className="next-event" aria-label="Next event">
-        <div className="shell split">
-          <div>
-            <h2>{next ? next.title : NO_EVENTS.title}</h2>
-            <p>
-              {next
-                ? [formatName(next.format), longDate(next.date), next.time, next.location]
-                    .filter(Boolean)
-                    .join(', ')
-                : NO_EVENTS.note}
+    <>
+      <Seo description={CLUB.pitch} />
+      <main className="catalogue">
+        <Header markRef={mark}>{soundButton('header__sound')}</Header>
+        <h1 className="visually-hidden">Projects at {CLUB.name}</h1>
+        <input
+          className="search"
+          type="search"
+          placeholder="Search projects"
+          aria-label="Search projects"
+          autoComplete="off"
+          spellCheck={false}
+          value={query}
+          onChange={(e) => setQuery(e.target.value)}
+        />
+        <div className="posters">
+          {PROJECTS.map((p, i) => (
+            <Link
+              key={p.id}
+              className={`poster poster--${p.theme}`}
+              href={`/projects/${p.id}`}
+              data-poster={p.theme}
+              hidden={!found.includes(p)}
+              style={{ '--i': i } as CSSProperties}
+              onClick={enter(p.theme, `/projects/${p.id}`)}
+            >
+              <Image
+                src={p.image}
+                alt=""
+                fill
+                unoptimized
+                priority
+                style={{ objectPosition: p.focus }}
+              />
+              <b className={`title title--${p.theme}`}>{p.name}</b>
+            </Link>
+          ))}
+          {found.length === 0 && (
+            <p className="nobody" role="status">
+              Nobody’s building that yet.{' '}
+              <a href={LINKS.discord} target="_blank" rel="noopener noreferrer">
+                You could.
+              </a>
             </p>
-          </div>
-          {next ? (
-            <ButtonLink href={next.signup ?? '/events'} invert>
-              {next.signup ? 'Sign up' : 'See events'}
-            </ButtonLink>
-          ) : (
-            <ButtonLink href={LINKS.discord} invert>
-              Hear first on Discord
-            </ButtonLink>
           )}
         </div>
-      </section>
-
-      <section className="section shell" id="projects">
-        <h2>
-          Every project runs <br />
-          like a startup
-        </h2>
-        <p className="lead">Its own team, its own goal, its own launch. Pick one and join it.</p>
-        <div className="projects">
-          {PROJECTS.map((p, i) => (
-            <ProjectCard key={p.id} project={p} wide={i === 0} />
-          ))}
-        </div>
-      </section>
-
-      <section className="section shell">
-        <div className="split split--end">
-          <h2>Show up and compete</h2>
-          <ButtonLink href="/events" look="hollow">
-            All events
-          </ButtonLink>
-        </div>
-        <ul className="formats">
-          {FORMATS.slice(0, 3).map((f) => (
-            <li key={f.format}>
-              <EventArt format={f.format} />
-              <h3>{f.name}</h3>
-              <p>{f.note}</p>
-            </li>
-          ))}
-        </ul>
-      </section>
-
-      <section className="section shell">
-        <div className="frame split">
-          <div>
-            <h2>Missed a workshop?</h2>
-            <p className="lead">Every slide deck and notebook, free to use.</p>
-          </div>
-          <ButtonLink href="/workshops">Open the library</ButtonLink>
-        </div>
-      </section>
-
-      <section className="partners" id="partners">
-        <div className="shell">
-          <h2>Partner with us</h2>
-          <ul className="partners__ways">
-            {PARTNER_WAYS.map((w) => (
-              <li key={w.name}>
-                <h3>{w.name}</h3>
-                <p>{w.note}</p>
-              </li>
-            ))}
-          </ul>
-          <ButtonLink href={mailto(`Partnering with ${CLUB.name}`)} invert>
-            Work with us
-          </ButtonLink>
-        </div>
-      </section>
-    </Layout>
+        <Footer>{soundButton('footer__sound')}</Footer>
+      </main>
+      <Startup target={mark} />
+    </>
   )
 }
-
-export const getStaticProps: GetStaticProps = async () => ({
-  props: { builtOn: toDay(new Date()) },
-})

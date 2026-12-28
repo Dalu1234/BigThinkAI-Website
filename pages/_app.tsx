@@ -1,8 +1,13 @@
 import type { AppProps } from 'next/app'
 import Head from 'next/head'
-import '../src/styles/globals.css'
-import '../src/styles/motifs.css'
-import { outfit } from '../src/fonts'
+import Stage from '../components/Stage'
+import { fontVariables } from '../src/fonts'
+import '../src/styles/base.css'
+import '../src/styles/startup.css'
+import '../src/styles/catalogue.css'
+import '../src/styles/project.css'
+import '../src/styles/season.css'
+import '../src/styles/workshops.css'
 
 export default function MyApp({ Component, pageProps }: AppProps) {
   return (
@@ -11,8 +16,9 @@ export default function MyApp({ Component, pageProps }: AppProps) {
         <meta name="viewport" content="width=device-width, initial-scale=1" />
         <meta name="theme-color" content="#ffffff" />
       </Head>
-      <div className={`${outfit.variable} app`}>
+      <div className={`${fontVariables} app`}>
         <Component {...pageProps} />
+        <Stage />
       </div>
     </>
   )

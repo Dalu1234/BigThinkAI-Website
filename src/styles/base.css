@@ -1,0 +1,253 @@
+/* BigThink AI is black and white. Colour belongs to projects and special events. */
+
+:root {
+  color-scheme: light;
+  /* space at the sides of the page */
+  --edge: clamp(18px, 4vw, 56px);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  background: #fff;
+  overflow-x: clip;
+}
+
+.app {
+  color: #000;
+  font:
+    500 18px/1.4 var(--font-bt),
+    sans-serif;
+}
+
+button,
+input,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+}
+
+ul {
+  list-style: none;
+  padding: 0;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+:focus-visible {
+  outline: 4px solid currentColor;
+  outline-offset: 4px;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* the canvas takeovers play on */
+.stage {
+  position: fixed;
+  inset: 0;
+  z-index: 9;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.takeover .stage {
+  pointer-events: auto;
+  cursor: pointer;
+}
+
+/* ── header ── */
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  font-weight: 600;
+}
+
+.header a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.header__brand {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.header__mark {
+  width: clamp(38px, 3.4vw, 48px);
+}
+
+.header__word {
+  width: clamp(118px, 11.5vw, 160px);
+}
+
+.header__mark svg,
+.header__word svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.header nav {
+  display: flex;
+  align-items: center;
+  gap: clamp(16px, 2.2vw, 32px);
+}
+
+.header nav a,
+.header nav button {
+  padding: 10px 0;
+  text-underline-offset: 0.35em;
+  text-decoration-thickness: 3px;
+}
+
+.header nav a:hover,
+.header nav a[aria-current],
+.header nav button:hover {
+  text-decoration-line: underline;
+}
+
+.header__sound {
+  font-weight: 500;
+  color: #595959;
+}
+
+.header--light {
+  position: absolute;
+  z-index: 5;
+  top: 0;
+  left: 0;
+  right: 0;
+  padding: clamp(18px, 3.4vh, 36px) var(--edge);
+  color: #fff;
+}
+
+@media (max-width: 560px) {
+  .header__word,
+  .header__sound {
+    display: none;
+  }
+
+  .header nav {
+    font-size: 17px;
+  }
+}
+
+/* ── footer ── */
+.footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 40px;
+  font-size: 17px;
+}
+
+.footer b {
+  font-weight: 700;
+  margin-right: 10px;
+}
+
+.footer ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 28px;
+}
+
+.footer a:not(.pill) {
+  display: inline-block;
+  padding: 10px 0;
+  color: inherit;
+  text-underline-offset: 0.25em;
+}
+
+.footer__sound {
+  display: none;
+  padding: 10px 0;
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+
+@media (max-width: 560px) {
+  .footer__sound {
+    display: block;
+  }
+
+  .footer b {
+    display: block;
+  }
+}
+
+/* ── buttons ── */
+.pill {
+  display: inline-grid;
+  place-items: center;
+  min-height: 60px;
+  padding: 0 30px;
+  border: 3px solid currentColor;
+  border-radius: 32px;
+  font-weight: 600;
+  font-size: 20px;
+  text-decoration: none;
+  color: inherit;
+}
+
+/* ── each project's own lettering ── */
+.title--lantern {
+  font-family: var(--font-lantern);
+  letter-spacing: -0.045em;
+}
+
+.title--worldmodel {
+  font-family: var(--font-worldmodel);
+  font-style: italic;
+}
+
+.title--heartbeat {
+  font-family: var(--font-heartbeat);
+  text-transform: uppercase;
+}
+
+.title--jarvis {
+  font-family: var(--font-jarvis);
+  letter-spacing: -0.02em;
+}
+
+.title--advisor {
+  font-family: var(--font-advisor);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

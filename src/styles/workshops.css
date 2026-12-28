@@ -1,0 +1,66 @@
+/* Workshops are the black half of the season, so their library is black too. */
+
+.library {
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(28px, 5vh, 56px);
+  padding: clamp(110px, 16vh, 160px) var(--edge) clamp(14px, 2.4vh, 26px);
+  background: #000;
+  color: #fff;
+}
+
+.library .search::placeholder {
+  color: #9a9a9a;
+}
+
+.library > ul {
+  flex: 1;
+}
+
+.lesson {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  gap: 18px 40px;
+  padding: clamp(22px, 3.4vh, 38px) 0;
+  border-bottom: 2px solid #4a4a4a;
+}
+
+.lesson h2 {
+  font-size: clamp(34px, 5vw, 76px);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1;
+  text-wrap: balance;
+}
+
+.lesson p {
+  margin-top: 12px;
+  font-size: 19px;
+  color: #c9c9c9;
+}
+
+.lesson__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.lesson__links .pill {
+  min-height: 50px;
+  padding: 0 24px;
+  font-size: 18px;
+}
+
+.lesson__links .pill:first-child {
+  background: #fff;
+  border-color: #fff;
+  color: #000;
+}
+
+@media (max-width: 700px) {
+  .lesson {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
