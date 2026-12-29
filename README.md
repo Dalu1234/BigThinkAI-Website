@@ -50,8 +50,9 @@ it. Set it up once, from the club's Google account:
    (Anyone can reach that URL, but it ignores everything without the password.)
 4. Pick `setup` in the toolbar and press **Run**. It makes the password and prints it in the log.
 5. In Cloudflare, open the `bigthinkai-website` Worker, **Settings > Variables and Secrets**, and
-   add `JOIN_SHEET_URL` (the URL) and `JOIN_SHEET_SECRET` (the password, as a secret). To try it
-   on your computer, put both in `.env.local`.
+   add `JOIN_SHEET_URL` (the URL) and `JOIN_SHEET_SECRET` (the password). Tick **Secret** for
+   both: plain variables can be wiped when the site rebuilds. To try it on your computer, put
+   both in `.env.local`.
 
 To get an email for each one, use **Tools > Notification settings** in the Sheet.
 
