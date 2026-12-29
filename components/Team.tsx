@@ -43,7 +43,7 @@ export default function Team({ team, theme }: { team: TeamData; theme: ProjectTh
   }, [open])
 
   return (
-    <div className="crew" ref={crew} style={{ '--n': people.length - 1 } as CSSProperties}>
+    <div className="crew" ref={crew}>
       <Thread theme={theme} count={people.length} />
       {people.map((p, i) => {
         const lead = team.lead ? i === 0 : false
@@ -57,7 +57,6 @@ export default function Team({ team, theme }: { team: TeamData; theme: ProjectTh
             onToggle={() => setOpen(open === i ? -1 : i)}
             style={
               {
-                '--i': i,
                 '--r': `${lead ? -1 : TILT[i % TILT.length]}deg`,
                 '--x': `${x}%`,
                 '--y': `${y}%`,
@@ -144,11 +143,11 @@ function PersonCard({ person: p, lead, open, onToggle, style }: CardProps) {
 
 type Dot = { x: number; y: number; r: number }
 
-/** The line that ties a team together: a pulse, a path, or a pair of orbits. */
+/** The line that ties a team together: a pulse, or a pair of orbits. */
 function Thread({ theme, count }: { theme: ProjectTheme; count: number }) {
   const ref = useRef<SVGSVGElement>(null)
   const [d, setD] = useState('')
-  const drawn = theme === 'heartbeat' || theme === 'advisor' || theme === 'worldmodel'
+  const drawn = theme === 'heartbeat' || theme === 'worldmodel'
 
   useIsomorphicLayoutEffect(() => {
     const crew = ref.current?.parentElement
@@ -191,20 +190,6 @@ const PATHS = {
         d += `H${c - g * 0.3}L${c - g * 0.12} ${y - 52}L${c + g * 0.1} ${y + 40}L${c + g * 0.26} ${y}`
     })
     return `${d}H${b.width + b.left}`
-  },
-  advisor(dots: Dot[], b: DOMRect) {
-    let d = `M${-b.left} ${dots[0].y}H${dots[0].x}`
-    dots.forEach((p, i) => {
-      const q = dots[i + 1]
-      if (!q) {
-        d += `M${p.x} ${p.y}H${b.width + b.left}`
-        return
-      }
-      const c = (p.x + p.r + q.x - q.r) / 2
-      const r = Math.max(0, Math.min(18, (q.y - p.y) / 2))
-      d += `M${p.x} ${p.y}H${c - r}Q${c} ${p.y} ${c} ${p.y + r}V${q.y - r}Q${c} ${q.y} ${c + r} ${q.y}H${q.x}`
-    })
-    return d
   },
   worldmodel(_: Dot[], b: DOMRect) {
     const cx = b.width / 2

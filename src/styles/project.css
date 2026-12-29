@@ -355,31 +355,56 @@
   color: #0a0c16;
   font: 600 16px var(--font-jarvis);
 }
-/* advisor: a path you walk */
+/* advisor: McKeldin Library. The lead has the front door, everyone else an identical window */
 .project[data-theme='advisor'] .crew {
-  display: flex;
-  align-items: flex-start;
-  gap: 12px;
-  padding-bottom: calc(var(--n) * var(--step));
-}
-.project[data-theme='advisor'] .person {
-  flex: 1 1 0;
-  min-width: 0;
-  top: calc(var(--i) * var(--step));
-}
-.project[data-theme='advisor'] .crew,
-.project[data-theme='advisor'] .person {
-  --step: 44px;
+  --soft: #ecdcc6;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) minmax(0, 1.5fr) repeat(2, minmax(0, 1fr));
+  gap: 44px 26px;
+  margin-top: clamp(150px, 15vw, 190px);
+  padding: 58px 34px 48px;
+  border: 5px solid #171311;
+  color: #fff8ea;
+  background:
+    linear-gradient(#cfc0a2 0 0) 0 0 / 100% 22px no-repeat,
+    linear-gradient(#171311 0 0) 0 22px / 100% 4px no-repeat,
+    repeating-linear-gradient(#0000 0 15px, #6d342f55 15px 17px),
+    #8a463f;
 }
 .project[data-theme='advisor'] .portrait {
   width: 100%;
-  max-width: 138px;
-  border: 11px solid #171311;
-  background: #fff;
+  border: 9px solid #e6dac0;
+  border-radius: 0;
+  outline: 4px solid #171311;
+}
+.project[data-theme='advisor'] .person--lead {
+  --soft: #40362f;
+  grid-column: 3;
+  grid-row: 1 / span 2;
+  justify-content: center;
+  margin: -58px 0 -48px;
+  padding: 34px 46px;
+  color: #171311;
+  /* a column on either side of the door */
+  background:
+    repeating-linear-gradient(90deg, #171311 0 2px, #fbf3df 2px 9px) 0 0 / 26px 100% no-repeat,
+    repeating-linear-gradient(90deg, #171311 0 2px, #fbf3df 2px 9px) 100% 0 / 28px 100% no-repeat,
+    #e6dac0;
+  box-shadow: 0 0 0 5px #171311;
 }
 .project[data-theme='advisor'] .person--lead .portrait {
-  max-width: 180px;
   border-color: #7d3a33;
+}
+/* the pediment */
+.project[data-theme='advisor'] .person--lead::before {
+  content: '';
+  position: absolute;
+  left: -30px;
+  right: -30px;
+  bottom: 100%;
+  height: clamp(92px, 9vw, 122px);
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 120' preserveAspectRatio='none'%3E%3Cpath d='M4 117L200 5L396 117Z' fill='%23e6dac0' stroke='%23171311' stroke-width='5' stroke-linejoin='round' vector-effect='non-scaling-stroke'/%3E%3Cpath d='M52 104L200 21L348 104Z' fill='none' stroke='%23171311' stroke-width='2.5' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E")
+    center / 100% 100% no-repeat;
 }
 /* joining is one sentence */
 .join {
@@ -509,8 +534,7 @@
     margin-top: 0;
     max-width: 130px;
   }
-  main.project[data-theme='heartbeat'] .person--lead .portrait,
-  main.project[data-theme='advisor'] .person--lead .portrait {
+  main.project[data-theme='heartbeat'] .person--lead .portrait {
     max-width: 190px;
   }
   main.project[data-theme='jarvis'] .person {
@@ -533,6 +557,18 @@
   }
   .join__say i {
     display: none;
+  }
+  main.project[data-theme='advisor'] .crew {
+    margin-top: 130px;
+    padding: 58px 18px 36px;
+  }
+  main.project[data-theme='advisor'] .crew .person--lead {
+    margin: -58px 0 0;
+    padding: 28px 52px;
+  }
+  main.project[data-theme='advisor'] .person--lead::before {
+    left: -12px;
+    right: -12px;
   }
   main.project[data-theme='lantern'] .crew .person--lead {
     width: 72%;
@@ -563,11 +599,6 @@
 main.project[data-theme='heartbeat'] .crew > svg {
   stroke: #0b0e16;
   stroke-width: 12px;
-}
-
-main.project[data-theme='advisor'] .crew > svg {
-  stroke: #171311;
-  stroke-width: 11px;
 }
 
 main.project[data-theme='worldmodel'] .crew > svg {

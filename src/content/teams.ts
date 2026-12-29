@@ -12,6 +12,8 @@
    character, or their initials, and anyone without
    contact details has no Contact button.
 
+   Members are listed alphabetically, so the order never reads as a ranking.
+
    An empty team is hidden on the live site. While you work on it (npm run dev) labelled
    gaps show where people will go.
    ─────────────────────────────────────────────────────────────────── */
@@ -35,29 +37,29 @@ export const TEAMS: Record<string, Team> = {
   'project-lantern': {
     lead: { name: 'Aaryan Katoch', role: 'Team lead', character: 'lanternfly' },
     members: [
+      { name: 'Aayush Singh', character: 'spider' },
+      { name: 'Alvin Cheriyan', character: 'bee' },
+      { name: 'Michael Felder', character: 'ladybug' },
+      { name: 'Oluwaseyitan Fashina', character: 'mantis' },
+      { name: 'Rishabh Prasad', character: 'beetle' },
       { name: 'Suchet Ramakkapeta', character: 'moth' },
       { name: 'Sujan Poudel', character: 'firefly' },
-      { name: 'Michael Felder', character: 'ladybug' },
-      { name: 'Rishabh Prasad', character: 'beetle' },
-      { name: 'Oluwaseyitan Fashina', character: 'mantis' },
-      { name: 'Alvin Cheriyan', character: 'bee' },
-      { name: 'Aayush Singh', character: 'spider' },
     ],
   },
   'world-model-benchmark': {
     lead: { name: 'Sanskar Shrivastava', role: 'Team lead', character: 'sun' },
     members: [
       { name: 'Abhijeet Ghodgaonkar', character: 'ringed' },
+      { name: 'Agastya Choudhary', character: 'volcanic' },
       { name: 'Israel Ogwu', character: 'moon' },
       { name: 'Soham Aggarwal', character: 'ocean' },
       { name: 'Vihan Bansal', character: 'giant' },
-      { name: 'Agastya Choudhary', character: 'volcanic' },
       { name: 'Vishal Senthilkumar', character: 'comet' },
     ],
   },
   'heartbeat-challenge': {
+    lead: { name: 'Aman Deva', role: 'Team lead', character: 'dj' },
     members: [
-      { name: 'Aman Deva', character: 'dj' },
       { name: 'Andy Liao', character: 'rocker' },
       { name: 'Joshua Varghese', character: 'crooner' },
       { name: 'Mihith Sudheer', character: 'singer' },
@@ -68,26 +70,26 @@ export const TEAMS: Record<string, Team> = {
   'assembly-jarvis': {
     lead: { name: 'Tanay Vajhala', role: 'Team lead', character: 'foreman' },
     members: [
-      { name: 'Dhairya Sarvaiya', character: 'cyclops' },
       { name: 'Darsh Senthil', character: 'toaster' },
-      { name: 'Mihika Chand', character: 'screen' },
       { name: 'Dayang (Neil) Niu', character: 'welder' },
-      { name: 'Varun Pannala', character: 'kettle' },
-      { name: 'Jeff Thayil', character: 'bolt' },
+      { name: 'Dhairya Sarvaiya', character: 'cyclops' },
       { name: 'Ertan Dogan', character: 'diver' },
+      { name: 'Jeff Thayil', character: 'bolt' },
+      { name: 'Mihika Chand', character: 'screen' },
+      { name: 'Varun Pannala', character: 'kettle' },
     ],
   },
   'umd-ai-advisor': {
     lead: { name: 'Rohan Kalidas', role: 'Team lead', character: 'owl' },
     members: [
-      { name: 'Nishant Vellanki', character: 'pencil' },
-      { name: 'Aryaa Dube', character: 'book' },
-      { name: 'Nihal Rao', character: 'mug' },
-      { name: 'Ansh Dalsania', character: 'backpack' },
       { name: 'Anica Desai', character: 'calculator' },
-      { name: 'Michael Shayevich', character: 'apple' },
+      { name: 'Ansh Dalsania', character: 'backpack' },
+      { name: 'Aryaa Dube', character: 'book' },
       { name: 'Ayden Barrios', character: 'alarm' },
       { name: 'Juanita Bhatia', character: 'globe' },
+      { name: 'Michael Shayevich', character: 'apple' },
+      { name: 'Nihal Rao', character: 'mug' },
+      { name: 'Nishant Vellanki', character: 'pencil' },
     ],
   },
 }
