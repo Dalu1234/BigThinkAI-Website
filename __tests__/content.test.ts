@@ -1,11 +1,19 @@
-import { existsSync } from 'fs'
+import { existsSync, readFileSync } from 'fs'
 import { PROJECTS, projectById, searchProjects } from '../src/content/projects'
+import { SITE } from '../src/content/club'
 import { TEAMS, teamFor } from '../src/content/teams'
 import { EVENTS } from '../src/content/events'
 
 const ids = (q: string) => searchProjects(q).map((p) => p.id)
 
 describe('content', () => {
+  test('the sitemap and robots.txt match the site', () => {
+    const map = readFileSync('public/sitemap.xml', 'utf8')
+    const listed = [...map.matchAll(/<loc>(.*?)<\/loc>/g)].map((m) => m[1])
+    expect(listed).toEqual([`${SITE}/`, ...PROJECTS.map((p) => `${SITE}/projects/${p.id}`)])
+    expect(readFileSync('public/robots.txt', 'utf8')).toContain(`${SITE}/sitemap.xml`)
+  })
+
   test('search finds projects by interest, not only by name', () => {
     expect(ids('')).toHaveLength(PROJECTS.length)
     expect(ids('lantern')).toEqual(['project-lantern'])

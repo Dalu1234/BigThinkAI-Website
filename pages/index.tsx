@@ -6,9 +6,9 @@ import Footer from '../components/Footer'
 import Header from '../components/Header'
 import Hero from '../components/Hero'
 import Library from '../components/Library'
+import Questions from '../components/Questions'
 import Seo from '../components/Seo'
 import Startup from '../components/Startup'
-import { CLUB } from '../src/content/club'
 import { BREAKS, BUILDS, EVENTS, SAMPLE_BUILDS, SAMPLE_EVENTS, SEASON } from '../src/content/events'
 import { SHOW_PLACEHOLDERS } from '../src/content/teams'
 import { toDay } from '../src/lib/dates'
@@ -25,7 +25,7 @@ export default function Home({ builtOn }: { builtOn: string }) {
   const today = useToday(builtOn)
   return (
     <>
-      <Seo description={CLUB.pitch} />
+      <Seo />
       <Header />
       <main className="home">
         <Hero markRef={mark} next={nextEvent(SHOWN, today)} today={today} />
@@ -37,6 +37,7 @@ export default function Home({ builtOn }: { builtOn: string }) {
           sample={SAMPLE}
         />
         <Library />
+        <Questions />
       </main>
       <Footer />
       <Startup target={mark} />

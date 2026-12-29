@@ -23,7 +23,8 @@ each file.
 | Events, special events, weekly builds, spring break | `events.ts` |
 | Workshop slides and notebooks | `workshops.ts` |
 | Project text, demos, jobs on the join form | `projects.ts` |
-| Discord, Instagram, email | `club.ts` |
+| Discord, Instagram, email, site address | `club.ts` |
+| The questions at the bottom of the home page | `questions.ts` |
 
 - **Events run themselves.** Add one with a date and the page puts it in the right week, opens
   on whatever is next, and moves it to the past when its day is over. No redeploy needed.
@@ -56,6 +57,16 @@ To get an email for each one, use **Tools > Notification settings** in the Sheet
 Until this is set up, the form tells people it did not send and gives them the club email.
 Never commit the secret.
 
+## Being found on Google
+
+Titles, descriptions, link previews and what search engines are told about the club come from
+`club.ts` and `components/Seo.tsx`. When a project is added, add its page to
+`public/sitemap.xml` (a test fails if you forget).
+
+If the site moves to its own domain, change `SITE` in `club.ts`, then `public/robots.txt` and
+`public/sitemap.xml`. For Google Search Console, paste the code from its "HTML tag" option into
+`GOOGLE_VERIFICATION` in `club.ts`.
+
 ## Running it
 
 ```bash
@@ -79,7 +90,6 @@ as Vercel, because of the join form.
 - **Styles** (`src/styles/`). `base.css`, then one file per section. Outfit is the club's typeface.
   Each project also has its own lettering. All fonts are bundled in `src/fonts`.
 - **Logo** as SVG paths in `src/brand/paths.ts`, icons and the link preview in `public/brand/`.
-  The preview needs the site's address: Vercel supplies it, elsewhere set `SITE_URL`.
 
 `public/heartbeat`, `public/world-model-bench` and `public/projects/lantern-demo` are
 self-contained demo pages. `next.config.js` maps their addresses. `DESIGN.md` and `design/`

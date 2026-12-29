@@ -30,7 +30,7 @@ export default function ProjectPage({ slug }: Props) {
 
   return (
     <main className="project" data-theme={project.theme}>
-      <Seo title={project.name} description={project.blurb} />
+      <Seo project={project} />
       <Header light onProjects={leave(project.theme)} />
 
       <section className="hero">
