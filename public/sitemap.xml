@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://bigthink-tau.vercel.app/</loc></url>
-  <url><loc>https://bigthink-tau.vercel.app/projects/project-lantern</loc></url>
-  <url><loc>https://bigthink-tau.vercel.app/projects/world-model-benchmark</loc></url>
-  <url><loc>https://bigthink-tau.vercel.app/projects/heartbeat-challenge</loc></url>
-  <url><loc>https://bigthink-tau.vercel.app/projects/assembly-jarvis</loc></url>
-  <url><loc>https://bigthink-tau.vercel.app/projects/umd-ai-advisor</loc></url>
+  <url><loc>https://bigthinkai.org/</loc></url>
+  <url><loc>https://bigthinkai.org/projects/project-lantern</loc></url>
+  <url><loc>https://bigthinkai.org/projects/world-model-benchmark</loc></url>
+  <url><loc>https://bigthinkai.org/projects/heartbeat-challenge</loc></url>
+  <url><loc>https://bigthinkai.org/projects/assembly-jarvis</loc></url>
+  <url><loc>https://bigthinkai.org/projects/umd-ai-advisor</loc></url>
 </urlset>

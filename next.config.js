@@ -20,11 +20,19 @@ const nextConfig = {
 
   /* Everything but the project pages is a section of the home page. */
   async redirects() {
-    return ['projects', 'events', 'workshops'].map((name) => ({
+    const sections = ['projects', 'events', 'workshops'].map((name) => ({
       source: `/${name}`,
       destination: `/#${name}`,
       permanent: false,
     }))
+    // one address for the site, so search engines never see two copies of it
+    const elsewhere = ['www.bigthinkai.org', 'bigthink-tau.vercel.app'].map((host) => ({
+      source: '/:path*',
+      has: [{ type: 'host', value: host }],
+      destination: 'https://bigthinkai.org/:path*',
+      permanent: true,
+    }))
+    return [...elsewhere, ...sections]
   },
 
   async rewrites() {

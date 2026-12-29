@@ -2,7 +2,7 @@
 
 /** The site's address, with no slash at the end. If it changes, also change public/robots.txt
     and public/sitemap.xml. A test checks that all three agree. */
-export const SITE = 'https://bigthink-tau.vercel.app'
+export const SITE = 'https://bigthinkai.org'
 
 /** From Google Search Console, "HTML tag" method: only the part inside content="…". */
 export const GOOGLE_VERIFICATION = ''

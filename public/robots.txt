@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 Disallow: /api/
 
-Sitemap: https://bigthink-tau.vercel.app/sitemap.xml
+Sitemap: https://bigthinkai.org/sitemap.xml

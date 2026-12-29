@@ -63,8 +63,8 @@ Titles, descriptions, link previews and what search engines are told about the c
 `club.ts` and `components/Seo.tsx`. When a project is added, add its page to
 `public/sitemap.xml` (a test fails if you forget).
 
-If the site moves to its own domain, change `SITE` in `club.ts`, then `public/robots.txt` and
-`public/sitemap.xml`. For Google Search Console, paste the code from its "HTML tag" option into
+If the address ever changes, change `SITE` in `club.ts`, `public/robots.txt`, `public/sitemap.xml`
+and the redirects in `next.config.js`. For Google Search Console, paste the code from its "HTML tag" option into
 `GOOGLE_VERIFICATION` in `club.ts`.
 
 ## Running it
@@ -75,8 +75,8 @@ npm run dev        # http://localhost:3000
 ```
 
 `npm test`, `npm run lint` and `npm run build` should all pass before a merge. Delete `.next/`
-between a `build` and a `dev`, because they share the folder. The site needs a Node host such
-as Vercel, because of the join form.
+between a `build` and a `dev`, because they share the folder. The live site is
+bigthinkai.org. Cloudflare builds and publishes it whenever `master` changes.
 
 ## How the moving parts fit together
 
