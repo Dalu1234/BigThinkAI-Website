@@ -1,21 +1,34 @@
 import { useEffect, useId, useRef, useState, type KeyboardEvent } from 'react'
 
-/** A choice inside a sentence. Works like a normal dropdown, keyboard and screen reader too. */
+/** A choice inside a sentence, with room for an answer that isn't on the list. Works like a normal dropdown, keyboard and screen reader too. */
 export default function Pick({
   name,
   label,
   options,
+  own,
+  invalid,
 }: {
   name: string
   label: string
   options: string[]
+  /** The last option, which turns the choice into a box to type in. */
+  own: { option: string; label: string; placeholder: string }
+  invalid?: boolean
 }) {
   const id = useId()
+  const all = [...options, own.option]
   const [chosen, setChosen] = useState(0)
   const [active, setActive] = useState(0)
   const [open, setOpen] = useState(false)
+  const [idea, setIdea] = useState('')
+  const box = useRef<HTMLInputElement>(null)
   const list = useRef<HTMLUListElement>(null)
   const typed = useRef({ text: '', at: 0 })
+
+  const typing = chosen === options.length
+  useEffect(() => {
+    if (typing) box.current?.focus()
+  }, [typing])
 
   // keep the list on the page when the word sits near the right edge
   useEffect(() => {
@@ -32,6 +45,7 @@ export default function Pick({
   const choose = (i: number) => {
     setChosen(i)
     setOpen(false)
+    if (i === options.length) box.current?.focus()
   }
 
   // the first option after the current one that starts with what was typed
@@ -41,17 +55,19 @@ export default function Pick({
     t.at = now
     const from = open ? active : chosen
     const start = t.text.length > 1 ? from : from + 1
-    const order = options.map((_, i) => (start + i) % options.length)
-    const hit = order.find((i) => options[i].toLowerCase().startsWith(t.text))
+    const order = all.map((_, i) => (start + i) % all.length)
+    const hit = order.find((i) => all[i].toLowerCase().startsWith(t.text))
     if (hit === undefined) return
     setActive(hit)
     setOpen(true)
   }
 
   const onKeyDown = (e: KeyboardEvent) => {
-    const last = options.length - 1
+    const last = all.length - 1
     if (e.key === 'Tab') {
-      if (open) choose(active)
+      if (!open) return
+      if (active === options.length) e.preventDefault() // stay for the box that is about to appear
+      choose(active)
       return
     }
     if (e.key === 'Escape') return setOpen(false)
@@ -71,6 +87,19 @@ export default function Pick({
 
   return (
     <span className="pick">
+      {typing && (
+        <input
+          ref={box}
+          name={name}
+          aria-label={own.label}
+          placeholder={own.placeholder}
+          maxLength={120}
+          autoComplete="off"
+          aria-invalid={invalid}
+          value={idea}
+          onChange={(e) => setIdea(e.target.value)}
+        />
+      )}
       <button
         type="button"
         role="combobox"
@@ -83,14 +112,14 @@ export default function Pick({
         onKeyDown={onKeyDown}
         onBlur={() => setOpen(false)}
       >
-        {options[chosen]}
+        <span className={typing ? 'visually-hidden' : undefined}>{all[chosen]}</span>
         <svg viewBox="0 0 20 12" aria-hidden="true">
           <path d="M2 2l8 8 8-8" />
         </svg>
       </button>
-      <input type="hidden" name={name} value={options[chosen]} />
+      {!typing && <input type="hidden" name={name} value={all[chosen]} />}
       <ul id={`${id}-list`} ref={list} role="listbox" aria-label={label} hidden={!open}>
-        {options.map((o, i) => (
+        {all.map((o, i) => (
           <li
             key={o}
             id={`${id}-${i}`}

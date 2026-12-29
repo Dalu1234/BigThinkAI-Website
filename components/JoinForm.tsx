@@ -83,7 +83,13 @@ export default function JoinForm({
           aria-invalid={error?.field === 'name'}
         />{' '}
         and I want to{' '}
-        <Pick name="job" label="What you want to do" options={[...project.jobs, 'learn as I go']} />{' '}
+        <Pick
+          name="job"
+          label="What you want to do"
+          options={[...project.jobs, 'learn as I go']}
+          own={{ option: 'something else', label: 'Your idea', placeholder: 'your idea' }}
+          invalid={error?.field === 'job'}
+        />{' '}
         on {project.name}. Reach me at{' '}
         <span className="join__end">
           <input

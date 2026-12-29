@@ -499,6 +499,22 @@
   text-align: left;
   cursor: pointer;
 }
+.pick input {
+  width: 7em;
+  min-width: 0;
+  flex: 1;
+}
+.pick input + button {
+  justify-content: center;
+  min-width: 48px;
+}
+.pick:has(input:focus-visible) {
+  outline: 4px solid var(--join-ink);
+  outline-offset: 4px;
+}
+.pick input:focus-visible {
+  outline: none;
+}
 .pick svg {
   flex: none;
   width: 0.4em;
@@ -656,11 +672,18 @@
   main.project[data-theme='jarvis'] .crew {
     gap: 44px 18px;
   }
-  .pick button {
-    width: 100%;
+  .pick button:first-child {
+    flex: 1;
     justify-content: space-between;
   }
-  .join__say input[name],
+  .join__say input[name] {
+    display: block;
+    width: 100%;
+    margin: 0.1em 0 0.35em;
+  }
+  .join__say .pick input {
+    margin: 0;
+  }
   .pick {
     display: flex;
     width: 100%;

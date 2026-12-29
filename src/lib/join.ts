@@ -9,7 +9,7 @@ export type JoinRequest = {
   link: string
 }
 
-export type JoinError = { field: 'name' | 'email' | 'link' | 'form'; message: string }
+export type JoinError = { field: 'name' | 'job' | 'email' | 'link' | 'form'; message: string }
 
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
 
@@ -24,6 +24,8 @@ const isWebLink = (s: string) => {
 export function checkJoin(r: JoinRequest): JoinError | null {
   if (!r.name.trim())
     return { field: 'name', message: 'Add your name so the team knows who you are.' }
+  if (!r.job.trim())
+    return { field: 'job', message: 'Say what you want to do, or pick one from the list.' }
   if (!EMAIL.test(r.email.trim()))
     return { field: 'email', message: 'Add an email the team can reach you at.' }
   if (r.link.trim() && !isWebLink(r.link.trim()))

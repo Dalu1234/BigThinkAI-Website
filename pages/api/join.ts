@@ -40,7 +40,7 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse<
         project: projectById(r.project)!.name,
         name: r.name.trim(),
         email: r.email.trim(),
-        job: r.job,
+        job: r.job.trim(),
         link: r.link.trim(),
       }),
       signal: AbortSignal.timeout(9000),
