@@ -9,9 +9,9 @@ export default function Document() {
     <Html lang="en">
       <Head>
         <script dangerouslySetInnerHTML={{ __html: boot }} />
-        <link rel="icon" href="/brand/bigthink-icon-black.svg" type="image/svg+xml" />
-        <link rel="icon" href="/brand/favicon-32.png" sizes="32x32" type="image/png" />
-        <link rel="apple-touch-icon" href="/brand/favicon-180.png" />
+        <link rel="icon" href="/brand/tab-icon.svg" type="image/svg+xml" />
+        <link rel="icon" href="/brand/tab-icon-32.png" sizes="32x32" type="image/png" />
+        <link rel="apple-touch-icon" href="/brand/tab-icon-180.png" />
         {GOOGLE_VERIFICATION && (
           <meta name="google-site-verification" content={GOOGLE_VERIFICATION} />
         )}
