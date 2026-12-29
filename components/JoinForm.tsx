@@ -2,6 +2,7 @@ import { useEffect, useRef, useState, type FormEvent, type RefObject } from 'rea
 import { CLUB } from '../src/content/club'
 import type { Project } from '../src/content/projects'
 import { checkJoin, type JoinError } from '../src/lib/join'
+import Pick from './Pick'
 
 type Status = 'writing' | 'sending' | 'sent'
 
@@ -82,29 +83,30 @@ export default function JoinForm({
           aria-invalid={error?.field === 'name'}
         />{' '}
         and I want to{' '}
-        <select name="job" aria-label="What you want to do">
-          {[...project.jobs, 'learn as I go'].map((j) => (
-            <option key={j}>{j}</option>
-          ))}
-        </select>{' '}
+        <Pick name="job" label="What you want to do" options={[...project.jobs, 'learn as I go']} />{' '}
         on {project.name}. Reach me at{' '}
-        <input
-          name="email"
-          type="email"
-          aria-label="Your email"
-          placeholder="you@umd.edu"
-          autoComplete="email"
-          aria-invalid={error?.field === 'email'}
-        />
-        <i>.</i> Here’s something I made:{' '}
-        <input
-          name="link"
-          type="url"
-          aria-label="A link to something you made, optional"
-          placeholder="a link, if you have one"
-          aria-invalid={error?.field === 'link'}
-        />
-        <i>.</i>
+        <span className="join__end">
+          <input
+            name="email"
+            type="email"
+            aria-label="Your email"
+            placeholder="you@umd.edu"
+            autoComplete="email"
+            aria-invalid={error?.field === 'email'}
+          />
+          <i>.</i>
+        </span>{' '}
+        Here’s something I made:{' '}
+        <span className="join__end">
+          <input
+            name="link"
+            type="url"
+            aria-label="A link to something you made, optional"
+            placeholder="a link, if you have one"
+            aria-invalid={error?.field === 'link'}
+          />
+          <i>.</i>
+        </span>
       </div>
       <input
         className="visually-hidden"

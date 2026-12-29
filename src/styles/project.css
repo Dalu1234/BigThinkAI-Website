@@ -461,7 +461,7 @@
   text-wrap: pretty;
 }
 .join__say input,
-.join__say select {
+.pick button {
   font: inherit;
   letter-spacing: inherit;
   line-height: 1.2;
@@ -479,19 +479,93 @@
   color: inherit;
   opacity: 0.62;
 }
-.join__say select {
-  cursor: pointer;
-  padding-right: 0.9em;
-  background:
-    linear-gradient(45deg, #0000 50%, currentColor 50%) calc(100% - 0.32em) 56%/0.26em 0.26em
-      no-repeat,
-    linear-gradient(-45deg, #0000 50%, currentColor 50%) calc(100% - 0.08em) 56%/0.26em 0.26em
-      no-repeat;
+/* Chrome paints autofilled boxes pale blue. Keep the page's own colour */
+.join__say input:autofill {
+  -webkit-text-fill-color: var(--join-ink);
+  box-shadow: inset 0 0 0 2em var(--join);
 }
-.join__say option {
-  color: #000;
-  background: #fff;
-  font-size: 18px;
+.join__end {
+  white-space: nowrap;
+}
+.pick {
+  position: relative;
+  display: inline-flex;
+  max-width: 100%;
+}
+.pick button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.32em;
+  text-align: left;
+  cursor: pointer;
+}
+.pick svg {
+  flex: none;
+  width: 0.4em;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 3.4;
+  transition: transform 0.18s;
+}
+.pick [aria-expanded='true'] svg {
+  transform: rotate(180deg);
+}
+.pick ul {
+  position: absolute;
+  z-index: 20;
+  top: 100%;
+  left: 0;
+  min-width: 100%;
+  width: max-content;
+  max-width: calc(100vw - 32px);
+  margin: 0;
+  padding: 0.24em 0;
+  list-style: none;
+  background: var(--join-ink);
+  color: var(--join);
+  font-size: 0.72em;
+  line-height: 1.2;
+  animation: pick-open 0.18s ease-out;
+}
+.pick ul[hidden] {
+  display: none;
+}
+.pick li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.2em;
+  min-height: 48px;
+  padding: 0.26em 0.5em;
+  cursor: pointer;
+}
+.pick li.is-active {
+  background: var(--join);
+  color: var(--join-ink);
+  box-shadow: inset 0 0 0 4px var(--join-ink);
+}
+.pick li[aria-selected='true']::after {
+  content: '';
+  flex: none;
+  width: 0.34em;
+  height: 0.34em;
+  border-radius: 50%;
+  background: currentColor;
+}
+@keyframes pick-open {
+  from {
+    clip-path: inset(0 0 100%);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pick ul,
+  .pick svg {
+    animation: none;
+    transition: none;
+  }
 }
 .join__say [name='name'] {
   width: 6.4em;
@@ -518,7 +592,7 @@
   font-size: 19px;
   font-weight: 600;
 }
-.join__inner button {
+.join__inner button[type='submit'] {
   min-height: 64px;
   padding: 0 38px;
   border-radius: 32px;
@@ -582,9 +656,13 @@
   main.project[data-theme='jarvis'] .crew {
     gap: 44px 18px;
   }
+  .pick button {
+    width: 100%;
+    justify-content: space-between;
+  }
   .join__say input[name],
-  .join__say select[name] {
-    display: block;
+  .pick {
+    display: flex;
     width: 100%;
     margin: 0.1em 0 0.35em;
   }
