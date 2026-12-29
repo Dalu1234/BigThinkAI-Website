@@ -12,7 +12,7 @@ export const CLUB = {
   school: 'University of Maryland',
   email: 'bigthinkai@gmail.com',
   line: 'Think Big',
-  pitch: 'Student teams at the University of Maryland, building real AI projects.',
+  pitch: 'The student-run AI club at the University of Maryland, building real AI projects.',
   /** Use these same words everywhere the club is described: TerpLink, LinkedIn, Instagram. */
   about:
     'BigThink AI is a student-run AI club at the University of Maryland, College Park. Weekly workshops, hackathons and project teams, open to every major.',
