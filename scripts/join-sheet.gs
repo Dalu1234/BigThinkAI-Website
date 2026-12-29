@@ -1,7 +1,15 @@
+/** @OnlyCurrentDoc */
 /* Paste this into Extensions > Apps Script of a private Google Sheet.
    The README has the full steps. */
 
-const SECRET = 'change-me' // the same value as JOIN_SHEET_SECRET on the site
+/* Run this once. It makes the password and prints it in the log.
+   Paste that into JOIN_SHEET_SECRET on the site. Run it again to see the same one. */
+function setup() {
+  const props = PropertiesService.getScriptProperties()
+  if (!props.getProperty('JOIN_SECRET')) props.setProperty('JOIN_SECRET', Utilities.getUuid() + Utilities.getUuid())
+  SpreadsheetApp.getActiveSpreadsheet().getName() // asks for access to this Sheet now, not on the first request
+  console.log(props.getProperty('JOIN_SECRET'))
+}
 
 const COLUMNS = ['When', 'Project', 'Name', 'Email', 'Wants to', 'Something they made', 'Read', 'Notes']
 
@@ -11,7 +19,8 @@ function doPost(e) {
   const lock = LockService.getScriptLock()
   try {
     const r = JSON.parse(e.postData.contents)
-    if (SECRET === 'change-me' || r.secret !== SECRET) return reply(false)
+    const secret = PropertiesService.getScriptProperties().getProperty('JOIN_SECRET')
+    if (!secret || r.secret !== secret) return reply(false)
     lock.waitLock(8000)
     const book = SpreadsheetApp.getActiveSpreadsheet()
     const sheet = book.getSheetByName('Join requests') || book.insertSheet('Join requests')

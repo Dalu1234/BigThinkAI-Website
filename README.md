@@ -46,11 +46,12 @@ it. Set it up once, from the club's Google account:
 
 1. Make a new Google Sheet. Keep it private: it will hold people's names and emails.
 2. Open **Extensions > Apps Script**, delete what is there, and paste in `scripts/join-sheet.gs`.
-3. Change `SECRET` on the first line of code to a long random password.
-4. **Deploy > New deployment > Web app**. Execute as **Me**, access **Anyone**. Copy the URL.
-   (Anyone can reach that URL, but it ignores everything without the secret.)
-5. In the site's hosting settings add `JOIN_SHEET_URL` (the URL) and `JOIN_SHEET_SECRET` (the
-   password), then redeploy. To try it on your computer, put both in `.env.local`.
+3. **Deploy > New deployment > Web app**. Execute as **Me**, access **Anyone**. Copy the URL.
+   (Anyone can reach that URL, but it ignores everything without the password.)
+4. Pick `setup` in the toolbar and press **Run**. It makes the password and prints it in the log.
+5. In Cloudflare, open the `bigthinkai-website` Worker, **Settings > Variables and Secrets**, and
+   add `JOIN_SHEET_URL` (the URL) and `JOIN_SHEET_SECRET` (the password, as a secret). To try it
+   on your computer, put both in `.env.local`.
 
 To get an email for each one, use **Tools > Notification settings** in the Sheet.
 
