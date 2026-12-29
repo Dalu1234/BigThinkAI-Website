@@ -165,6 +165,9 @@
   font-size: 17px;
   overflow: hidden;
 }
+.portrait img {
+  object-fit: cover;
+}
 .person h3 {
   margin-top: 16px;
   font-size: 24px;
@@ -221,11 +224,13 @@
 }
 /* lantern: a specimen board */
 .project[data-theme='lantern'] .crew {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
   gap: 44px 28px;
 }
 .project[data-theme='lantern'] .person {
+  width: calc(25% - 21px);
   --soft: #4b4438;
   padding: 30px 16px 24px;
   background: #efe8d8;
@@ -252,9 +257,9 @@
   background: #d9d0bc;
 }
 .project[data-theme='lantern'] .person--lead {
-  grid-column: 1/-1;
-  justify-self: center;
   width: min(340px, 100%);
+  /* a row to itself */
+  margin: 0 calc((100% - min(340px, 100%)) / 2);
 }
 .project[data-theme='lantern'] .person button[aria-expanded='true'] {
   background: #14110c;
@@ -311,7 +316,7 @@
 /* jarvis: identified */
 .project[data-theme='jarvis'] .crew {
   display: grid;
-  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr) minmax(0, 1fr);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 56px 52px;
 }
 .project[data-theme='jarvis'] .person {
@@ -531,6 +536,8 @@
   }
   main.project[data-theme='lantern'] .crew .person--lead {
     width: 72%;
+    margin: 0;
+    justify-self: center;
   }
 }
 

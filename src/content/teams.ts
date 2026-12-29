@@ -8,7 +8,8 @@
    }
 
    Photos are square, in public/team. Contact details are public, so only add what the
-   person agreed to. Anyone without a photo shows their initials, and anyone without
+   person agreed to. Anyone without a photo shows their
+   character, or their initials, and anyone without
    contact details has no Contact button.
 
    An empty team is hidden on the live site. While you work on it (npm run dev) labelled
@@ -17,7 +18,9 @@
 
 export type Person = {
   name: string
-  role: string
+  role?: string
+  /** Stands in until there is a photo. Any file name in public/characters. */
+  character?: string
   photo?: string
   email?: string
   linkedin?: string
@@ -29,11 +32,64 @@ export type Team = { lead?: Person; members: Person[] }
 const EMPTY: Team = { members: [] }
 
 export const TEAMS: Record<string, Team> = {
-  'project-lantern': EMPTY,
-  'world-model-benchmark': EMPTY,
-  'heartbeat-challenge': EMPTY,
-  'assembly-jarvis': EMPTY,
-  'umd-ai-advisor': EMPTY,
+  'project-lantern': {
+    lead: { name: 'Aaryan Katoch', role: 'Team lead', character: 'lanternfly' },
+    members: [
+      { name: 'Suchet Ramakkapeta', character: 'moth' },
+      { name: 'Sujan Poudel', character: 'firefly' },
+      { name: 'Michael Felder', character: 'ladybug' },
+      { name: 'Rishabh Prasad', character: 'beetle' },
+      { name: 'Oluwaseyitan Fashina', character: 'mantis' },
+      { name: 'Alvin Cheriyan', character: 'bee' },
+      { name: 'Aayush Singh', character: 'spider' },
+    ],
+  },
+  'world-model-benchmark': {
+    lead: { name: 'Sanskar Shrivastava', role: 'Team lead', character: 'sun' },
+    members: [
+      { name: 'Abhijeet Ghodgaonkar', character: 'ringed' },
+      { name: 'Israel Ogwu', character: 'moon' },
+      { name: 'Soham Aggarwal', character: 'ocean' },
+      { name: 'Vihan Bansal', character: 'giant' },
+      { name: 'Agastya Choudhary', character: 'volcanic' },
+      { name: 'Vishal Senthilkumar', character: 'comet' },
+    ],
+  },
+  'heartbeat-challenge': {
+    members: [
+      { name: 'Aman Deva', character: 'dj' },
+      { name: 'Andy Liao', character: 'rocker' },
+      { name: 'Joshua Varghese', character: 'crooner' },
+      { name: 'Mihith Sudheer', character: 'singer' },
+      { name: 'Rachana Nallamotu', character: 'drummer' },
+      { name: 'Shaurya Kumar', character: 'saxophonist' },
+    ],
+  },
+  'assembly-jarvis': {
+    lead: { name: 'Tanay Vajhala', role: 'Team lead', character: 'foreman' },
+    members: [
+      { name: 'Dhairya Sarvaiya', character: 'cyclops' },
+      { name: 'Darsh Senthil', character: 'toaster' },
+      { name: 'Mihika Chand', character: 'screen' },
+      { name: 'Dayang (Neil) Niu', character: 'welder' },
+      { name: 'Varun Pannala', character: 'kettle' },
+      { name: 'Jeff Thayil', character: 'bolt' },
+      { name: 'Ertan Dogan', character: 'diver' },
+    ],
+  },
+  'umd-ai-advisor': {
+    lead: { name: 'Rohan Kalidas', role: 'Team lead', character: 'owl' },
+    members: [
+      { name: 'Nishant Vellanki', character: 'pencil' },
+      { name: 'Aryaa Dube', character: 'book' },
+      { name: 'Nihal Rao', character: 'mug' },
+      { name: 'Ansh Dalsania', character: 'backpack' },
+      { name: 'Anica Desai', character: 'calculator' },
+      { name: 'Michael Shayevich', character: 'apple' },
+      { name: 'Ayden Barrios', character: 'alarm' },
+      { name: 'Juanita Bhatia', character: 'globe' },
+    ],
+  },
 }
 
 /** On in development, off on the live site. NEXT_PUBLIC_PLACEHOLDERS=1 forces it on for a preview. */

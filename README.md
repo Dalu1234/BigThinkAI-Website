@@ -30,6 +30,9 @@ each file.
 - **Secret events.** Leave the title out of a community event and the page shows a question
   mark until you add it.
 - **Before there are any dates**, the page says the season is coming and points to Discord.
+- **Photos.** Until someone has one, a character in the project's art style stands in
+  (`public/characters/`). Put
+  a square photo in `public/team/`, add `photo: '/team/name.jpg'`, and it takes over.
 - **Slides are links.** Google Slides or Canva, shared as "anyone with the link can view".
 - **Placeholders.** With `npm run dev` you see `[Name]` slots and a made-up season, so pages
   look full. The live site never shows them. `NEXT_PUBLIC_PLACEHOLDERS=1` turns them on for a

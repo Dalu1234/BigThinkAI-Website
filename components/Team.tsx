@@ -12,9 +12,10 @@ const initials = (name: string) => {
   return (w[0][0] + (w.length > 1 ? w[w.length - 1][0] : '')).toUpperCase()
 }
 
-/** Where member i of n sits around the lead, as percentages. Two orbits, taking turns. */
+/** Where member i of n sits around the lead, as percentages. Two orbits, taking turns.
+    Nobody goes straight below the lead, where the lead's name is. */
 function orbit(i: number, n: number) {
-  const a = -Math.PI * 0.78 + (i * Math.PI * 2) / n + (n % 2 ? 0 : 0.12)
+  const a = Math.PI * (0.5 + (1 + i * 2) / n)
   return [50 + Math.cos(a) * (i % 2 ? 41 : 31), 50 + Math.sin(a) * (i % 2 ? 36 : 33)]
 }
 
@@ -79,6 +80,7 @@ type CardProps = {
 
 function PersonCard({ person: p, lead, open, onToggle, style }: CardProps) {
   const id = useId()
+  const picture = p.photo ?? (p.character && `/characters/${p.character}.webp`)
   const blank = p.name.startsWith('[')
   const reachable = p.email || p.linkedin || p.discord
   return (
@@ -87,8 +89,8 @@ function PersonCard({ person: p, lead, open, onToggle, style }: CardProps) {
       style={style}
     >
       <div className="portrait">
-        {p.photo ? (
-          <Image src={p.photo} alt="" fill sizes="340px" />
+        {picture ? (
+          <Image src={picture} alt="" fill sizes="340px" />
         ) : blank ? (
           'Photo'
         ) : (
@@ -96,7 +98,7 @@ function PersonCard({ person: p, lead, open, onToggle, style }: CardProps) {
         )}
       </div>
       <h3>{p.name}</h3>
-      <p>{p.role}</p>
+      {p.role && <p>{p.role}</p>}
       {reachable && (
         <button
           type="button"

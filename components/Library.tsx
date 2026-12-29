@@ -34,7 +34,6 @@ export default function Library() {
     <section className="library" id="workshops" tabIndex={-1} aria-labelledby="workshops-title">
       <div className="intro">
         <h2 id="workshops-title">Missed a workshop?</h2>
-        <p>Every slide deck and notebook, free to use.</p>
       </div>
       <input
         className="search"
